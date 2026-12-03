@@ -38,11 +38,13 @@ class Base(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.d, ignore_errors=True)
 
-    def run_service(self):
+    def run_service(self, mock_reply=None):
         ar.prepare(self.state, self.queue, self.config)
         with open(self.config) as f:
             cfg = json.load(f)
         cfg["model"] = "mock"          # the tests never touch a provider
+        if mock_reply is not None:
+            cfg["mock_reply"] = mock_reply
         cfg["max_run_seconds"] = 60
         with open(self.config, "w") as f:
             json.dump(cfg, f)
@@ -111,13 +113,15 @@ class TestPrepare(Base):
 class TestReport(Base):
     def test_clean_run_passes(self):
         self.put("ok.json", {"prompt": "what is 2+2", "id": "t-ok", "expected_answer": "what is 2+2"})
-        started = self.run_service()
+        # one reply that serves as the answer and as the reviewer's explicit pass: the gate is on
+        started = self.run_service(mock_reply=json.dumps(
+            {"answer": "what is 2+2", "verdict": "pass", "reason": "answers the question"}))
         summary = os.path.join(self.d, "summary.md")
         code, text, md = ar.report(self.state, since=started, summary_path=summary)
         self.assertEqual(code, 0, text)
         self.assertIn("health:    OK", text)
         self.assertIn("t-ok", md)
-        self.assertIn("| t-ok | completed | passed |", md)
+        self.assertIn("| t-ok | completed | verified (gate) |", md)
         with open(summary) as f:
             self.assertIn("orchestrator scheduled run", f.read())
 

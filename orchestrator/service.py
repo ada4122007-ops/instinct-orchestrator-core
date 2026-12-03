@@ -79,6 +79,7 @@ from .modelclient import (GeminiModelClient, GeminiFallbackClient, MockModelClie
 from .orchestrator import Orchestrator, OwnershipError
 from .policy import RetryPolicy
 from . import redact as _redact_mod
+from . import gate as _gate
 from .verification import CommandVerifier, VerificationEngine
 from .workers import ProcessRunner, ThreadRunner
 
@@ -89,9 +90,12 @@ DEFAULTS = {
     "shutdown_grace": 10.0, "exit_when_idle": False, "mock_reply": None,
     "mock_delay": 0.0, "gemini_model": None, "gemini_models": None, "max_run_seconds": None,
     "extra_workers": [], "verifiers": [], "analyst": {"enabled": False, "timeout": 45.0},
+    "gate": {"enabled": False, "reviewer_timeout": 25.0, "max_reviewer_calls": 40,
+             "max_reviewer_chars": 400000},
     "effects": {"authorized": []}, "redact": {"env": []},
     "http": {"enabled": False, "host": "127.0.0.1", "port": 8765, "token_env": None},
 }
+_GATE_ACCEPTANCE = {"verifier": "callable", "name": _gate.GATE_NAME}
 _ID_OK = re.compile(r"^[A-Za-z0-9_.:-]{1,128}$")
 
 
@@ -104,7 +108,7 @@ class ConfigError(ValueError):
 
 # Names the verification engine already owns: a config that registers one of these
 # would silently replace a built-in check with something the operator did not mean.
-RESERVED_VERIFIER_NAMES = frozenset({"accept", "schema", "callable", "command", "semantic", "prose"})
+RESERVED_VERIFIER_NAMES = frozenset({"accept", "schema", "callable", "command", "semantic", "prose", "gate"})
 
 
 def _str_list(value, what):
@@ -291,6 +295,25 @@ def _analyst(value):
     return {"enabled": enabled, "timeout": float(timeout)}
 
 
+def _gate_cfg(value):
+    """The completion gate (see orchestrator/gate.py). When enabled, no task completes without
+    deterministic checks and an independent reviewer passing it, and every result says so."""
+    if not isinstance(value, dict):
+        raise ConfigError("gate must be an object")
+    unknown = sorted(set(value) - set(DEFAULTS["gate"]))
+    if unknown:
+        raise ConfigError("gate: unknown keys: %s" % ", ".join(unknown))
+    out = dict(DEFAULTS["gate"])
+    out.update(value)
+    if not isinstance(out["enabled"], bool):
+        raise ConfigError("gate.enabled must be true or false")
+    for k in ("reviewer_timeout", "max_reviewer_calls", "max_reviewer_chars"):
+        v = out[k]
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0:
+            raise ConfigError("gate.%s must be a number > 0" % k)
+    return out
+
+
 def load_config(path_or_dict):
     if isinstance(path_or_dict, dict):
         raw = dict(path_or_dict)
@@ -322,6 +345,7 @@ def load_config(path_or_dict):
     cfg["extra_workers"] = _extra_workers(cfg["extra_workers"])
     cfg["verifiers"] = _verifiers(cfg["verifiers"])
     cfg["analyst"] = _analyst(cfg["analyst"])
+    cfg["gate"] = _gate_cfg(cfg["gate"])
     cfg["effects"] = _effects(cfg["effects"])
     cfg["redact"] = _redact(cfg["redact"])
     cfg["http"] = _http(cfg["http"])
@@ -428,6 +452,8 @@ class Service:
         self.stop_event = threading.Event()
         self.extra_verifiers = {}
         self.analyst = None
+        self.reviewer = None
+        self.feedback = {}
         self.httpd = None
         self.http_thread = None
         self.secrets = _redact_mod.collect(os.environ, self.cfg["redact"]["env"])
@@ -469,9 +495,13 @@ class Service:
             ownership_ttl=c["ownership_ttl"],
             default_attempt_timeout=c["attempt_timeout"],
             retry_policy=RetryPolicy(base=1.0, factor=2.0, max_delay=30.0),
-            verification=VerificationEngine(timeout=30.0))
+            verification=VerificationEngine(
+                timeout=30.0 + (2 * c["gate"]["reviewer_timeout"] if c["gate"]["enabled"] else 0)))
         self.orch.start()
-        worker = ModelWorker(self.client)
+        if c["gate"]["enabled"]:
+            worker = _gate.FeedbackWorker(self.client, self.feedback)
+        else:
+            worker = ModelWorker(self.client)
         for i in range(c["workers"]):
             self.orch.register_worker("agent-%d" % i, capabilities=["llm"], max_concurrency=1,
                                       runner=ThreadRunner(worker))
@@ -538,6 +568,8 @@ class Service:
         if not _ID_OK.match(tid):
             raise ValueError("bad task id %r" % tid)
         payload = {"prompt": prompt}
+        checks = _gate.parse_checks(doc)
+        gated = self.cfg["gate"]["enabled"]
         requires = doc.get("requires")
         if requires is None:
             requires = ["llm"]
@@ -554,6 +586,21 @@ class Service:
             acceptance = {"verifier": "callable", "name": str(doc["acceptance_name"])}
         elif doc.get("verifier"):
             acceptance = {"verifier": str(doc["verifier"])}
+        if gated:
+            # Nothing completes on a shape check. A model task goes through the gate (code
+            # checks, then an independent reviewer); an explicit stronger verifier is kept.
+            explicit = doc.get("acceptance_name") or doc.get("verifier")
+            if explicit in _gate.WEAK_VERIFIERS:
+                raise ValueError("verifier %r only checks the shape of a result; with the "
+                                 "completion gate on, a task must be verified for real" % explicit)
+            if not explicit:
+                if "llm" not in requires:
+                    raise ValueError("a task that needs %s has no verifier: name one with 'verifier'"
+                                     % requires)
+                payload["checks"] = checks
+                acceptance = dict(_GATE_ACCEPTANCE)
+        elif checks:
+            payload["checks"] = checks
         attempts = int(doc.get("max_attempts") or self.cfg["max_attempts"])
         effect = doc.get("effect")
         if effect is not None:
@@ -615,7 +662,9 @@ class Service:
                     idem = "inbox:" + tid
                 result = self.orch.submit(payload, requires=requires, acceptance=acceptance,
                                           attempt_timeout=self.cfg["attempt_timeout"],
-                                          max_attempts=attempts, idem_key=idem, task_id=tid)
+                                          max_attempts=attempts, idem_key=idem, task_id=tid,
+                                          max_verification_failures=(
+                                              _gate.MAX_GATE_FAILURES if acceptance == _GATE_ACCEPTANCE else None))
                 if not getattr(result, "created", True):
                     self._reject(path, "effect already delivered by task %s"
                                  % getattr(result, "task_id", "?"))
@@ -693,6 +742,24 @@ class Service:
             else:
                 doc["failure_kind"] = meta.get("last_failure_kind")
                 doc["error"] = row.get("error") if hasattr(row, "get") else None
+            rows = self.orch.store.verifications_for(tid)
+            rec = _gate.verification_record(rows)
+            if doc["status"] != "completed" and not rows:
+                rec["reason"] = "the task failed before any verification ran"
+            if doc["status"] == "completed" and self.cfg["gate"]["enabled"] and not rec["verified"]:
+                # Defence in depth: the intake rules already route every task through the
+                # gate, so this is unreachable unless something bypassed them. It must never
+                # be written as a success.
+                doc["status"] = "failed"
+                doc["failure_kind"] = "not_verified"
+                doc["error"] = "finished without a real verification: " + rec["reason"]
+                doc["unverified_output"] = doc.pop("output", None)
+            doc["verified"] = bool(rec["verified"]) and doc["status"] == "completed"
+            doc["verifier"] = rec["verifier"]
+            doc["reason"] = rec["reason"]
+            doc["checks"] = rec["checks"]
+            if "reviewer" in rec:
+                doc["reviewer"] = rec["reviewer"]
             if self.secrets:
                 doc = _redact_mod.walk(doc, self.secrets)
             _atomic_json(out, doc)
@@ -743,6 +810,13 @@ class Service:
             self.analyst = Analyst(self.client, enabled=True,
                                    timeout=self.cfg["analyst"]["timeout"])
             self.orch.verifier.register_callable("analyst", make_verifier(self.analyst))
+        if self.cfg["gate"]["enabled"]:
+            g = self.cfg["gate"]
+            self.reviewer = _gate.Reviewer(self.client, timeout=g["reviewer_timeout"],
+                                           max_calls=g["max_reviewer_calls"],
+                                           max_chars=g["max_reviewer_chars"])
+            self.orch.verifier.register_callable(_gate.GATE_NAME,
+                                                 _gate.make_gate_verifier(self.reviewer, self.feedback))
         if self.cfg["http"]["enabled"]:
             from .http_api import serve as _serve_http
             token = (os.environ.get(self.cfg["http"]["token_env"]) or "").strip()
@@ -809,38 +883,8 @@ class Service:
             pass
 
 
-def _as_number(value):
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        return float(value)
-    if isinstance(value, str):
-        try:
-            return float(value.strip())
-        except ValueError:
-            return None
-    return None
-
-
-def answers_match(got, exp):
-    """Does the worker's answer match the expected one, allowing for the shape it came in?
-
-    A model answers 17*3 with the number 51; the operator wrote "51" in the task. Those are
-    the same answer, and failing the task over int-versus-string taught the operator to
-    distrust the verifier. Comparison is therefore by value: numbers numerically, text
-    stripped and case-insensitive, and never across types that mean different things
-    (True is not 1, None matches nothing).
-    """
-    if got is None or exp is None:
-        return False
-    if isinstance(got, bool) or isinstance(exp, bool):
-        return isinstance(got, bool) and isinstance(exp, bool) and got == exp
-    a, b = _as_number(got), _as_number(exp)
-    if a is not None and b is not None:
-        return a == b
-    if isinstance(got, str) and isinstance(exp, str):
-        return got.strip().lower() == exp.strip().lower()
-    return False
+answers_match = _gate.answers_match
+_as_number = _gate._as_number
 
 
 def _expected_answer(ctx):

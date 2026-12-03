@@ -28,6 +28,8 @@ def data_dir(state_dir):
 
 
 def build_config(state_dir, max_run_seconds=900, workers=1, attempt_timeout=120.0):
+    # "gate" is on for every scheduled run: nothing completes without code checks and an
+    # independent reviewer (orchestrator/gate.py).
     """The service config for one scheduled drain run."""
     return {
         "base_dir": data_dir(state_dir),
@@ -43,6 +45,8 @@ def build_config(state_dir, max_run_seconds=900, workers=1, attempt_timeout=120.
         "exit_when_idle": True,
         "max_run_seconds": max_run_seconds,
         "redact": {"env": list(REDACT_ENV)},
+        "gate": {"enabled": True, "reviewer_timeout": 25.0, "max_reviewer_calls": 40,
+                 "max_reviewer_chars": 400000},
     }
 
 
@@ -241,12 +245,8 @@ def report(state_dir, since=None, summary_path=None):
         md.append("| task | status | verification | answer |")
         md.append("| --- | --- | --- | --- |")
         for doc in results[-20:]:
-            ver = doc.get("verification")
-            if isinstance(ver, dict):
-                passed = ver.get("passed")
-                ver = "passed" if passed else "failed (%s)" % (ver.get("kind") or ver.get("reason") or "no reason")
-            elif ver is None:
-                ver = "-"
+            ver = "verified (%s)" % doc.get("verifier") if doc.get("verified") else \
+                "NOT verified (%s)" % _short(doc.get("reason"), 80)
             md.append("| %s | %s | %s | %s |" % (
                 doc.get("id"), doc.get("status"), ver,
                 _short(doc.get("output") if doc.get("status") == "completed" else doc.get("error"))))
