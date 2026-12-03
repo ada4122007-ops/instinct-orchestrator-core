@@ -1,0 +1,36 @@
+#1 REQ: Compute 17*23 and 29*19, then give their sum.
+   status=completed kind=None calls=5 35s  final='942'
+   review round 1: verdict=accept path=first model=gemini-3.5-flash-lite defects=[] note=rejection contradicted itself (it also said it accepts); treated as accept
+   RAW reviewer reply: {"verdict": "reject", "defects": [{"code": "wrong_result", "quote": "942", "reason": "17 * 23 = 391, 29 * 19 = 551, and their sum is 391 + 551 = 942? Wait, let's recalculate: 17 * 23 = 391. 29 * 19 = 551. 391 + 551 = 942? No! 391 + 551 = 942 is incorrect. 300+500=800, 91+51=142, 800+142=942. Wait. 1
+#2 REQ: Name the capital of France and one landmark there, in one sentence.
+   status=completed kind=None calls=5 27s  final='The capital of France is Paris, which is home to the famous Eiffel Tower.'
+   review round 1: verdict=accept path=first model=gemini-3.1-flash-lite defects=[] note=
+   RAW reviewer reply: {"verdict": "accept", "defects": []}
+#3 REQ: List three prime numbers greater than 20.
+   status=completed kind=None calls=5 19s  final='23, 29, 31'
+   review round 1: verdict=accept path=first model=gemini-3.1-flash-lite defects=[] note=
+   RAW reviewer reply: {"verdict": "accept", "defects": []}
+#4 REQ: What is 144 divided by 12, then multiplied by 5?
+   status=completed kind=None calls=4 40s  final='60'
+   review round 1: verdict=accept path=first model=gemini-3.1-flash-lite defects=[] note=
+   RAW reviewer reply: {"verdict": "accept", "defects": []}
+#5 REQ: Give the chemical symbol for gold and for silver, one line each.
+   status=completed kind=None calls=5 28s  final='Au\nAg'
+   review round 1: verdict=accept path=first model=gemini-3.1-flash-lite defects=[] note=
+   RAW reviewer reply: {"verdict": "accept", "defects": []}
+#6 REQ: How many days are there in a leap year, and how many weeks is that (decimal)?
+   status=completed kind=None calls=4 35s  final='A leap year has 366 days, which is approximately 52.2857 weeks.'
+   review round 1: verdict=accept path=first model=gemini-3.1-flash-lite defects=[] note=
+   RAW reviewer reply: {"verdict": "accept", "defects": []}
+=== WRONG-ANSWER: status=completed kind=None calls=6 3s final='391'
+   WORKER tampered | {"answer": "391"} | {"answer": "401"}
+   REVIEWER reply | {"verdict": "reject", "defects": [{"code": "wrong_result", "quote": "401", "reason": "17 times 23 is 391, not 401"}]} | 
+   REVIEWER reply | {"verdict": "accept", "defects": []} | 
+   review round 1: verdict=reject path=first defects=[{"code": "wrong_result", "quote": "401", "reason": "17 times 23 is 391, not 401"}] note=
+   review round 2: verdict=accept path=first defects=[] note=
+   steps: [('s1', 'completed'), ('s2', 'completed'), ('s2 (retry after review)', 'completed')]
+=== REPAIR: status=completed kind=None calls=5 4s final='399'
+   REVIEWER real first reply (discarded) | {"verdict": "accept", "defects": []} | garbled into prose
+   REVIEWER reply | {"verdict": "accept", "defects": []} | 
+   review round 1: verdict=accept path=repair defects=[] note=
+   steps: [('s1', 'completed'), ('s2', 'completed')]

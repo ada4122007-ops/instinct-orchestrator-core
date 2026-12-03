@@ -1,0 +1,23 @@
+# systemd unit for the orchestrator service. Placeholders written between at-signs are
+# filled in by deploy/install.sh. Same env contract as deploy/supervisor.sh.
+[Unit]
+Description=Multi-agent orchestrator service
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=@APP_DIR@
+EnvironmentFile=-@ENV_FILE@
+WorkingDirectory=@WORKDIR@
+ExecStart=@PYTHON@ -m orchestrator.service @CONFIG@
+Restart=always
+RestartSec=2
+# a clean SIGTERM drains in-flight work (shutdown_grace in the config); give it time
+TimeoutStopSec=60
+KillMode=mixed
+Nice=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=@WANTED_BY@

@@ -1,0 +1,11 @@
+{
+  "base_dir": "/srv/orchestrator/data",
+  "model": "auto",
+  "workers": 2,
+  "max_queue": 50,
+  "max_tasks_per_run": 100000,
+  "attempt_timeout": 60,
+  "max_attempts": 3,
+  "lease_seconds": 30,
+  "shutdown_grace": 10
+}

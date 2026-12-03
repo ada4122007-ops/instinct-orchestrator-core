@@ -1,0 +1,125 @@
+/tmp/p2/tests/test_core.py:271: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpcbtbd5jd/t.db'>
+  open(self.path, "wb").write(b"garbage not a database" * 100)   # corruption
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/p2/tests/test_core.py:285: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp24ewj2uz/b.db'>
+  data = bytearray(open(bk, "rb").read()); data[4096:] = b"\xff" * (len(data) - 4096)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_core.py:286: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp24ewj2uz/bad.db'>
+  bad = os.path.join(self.dir, "bad.db"); open(bad, "wb").write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................../tmp/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/p2/taskcore/core.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/p2/taskcore/backup.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/p2/taskcore/transport.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/p2/taskcore/__init__.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................../tmp/p2/tests/test_hardening.py:296: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp7x7yfg5s/t.db'>
+  h = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:300: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp7x7yfg5s/t.db'>
+  self.assertEqual(open(self.tgt, "rb").read(), h); self.assertEqual(self.leftovers(), []); self.assertEqual(self.pre(), [])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/p2/tests/test_hardening.py:288: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpclky9bd1/bad.db'>
+  bad = os.path.join(self.dir, "bad.db"); open(bad, "wb").write(b"x" * 9000)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:289: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpclky9bd1/t.db'>
+  h = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:291: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpclky9bd1/t.db'>
+  self.assertEqual(open(self.tgt, "rb").read(), h); self.assertEqual(self.files().count("t.db-wal"), 0 if not os.path.exists(self.tgt + "-wal") else 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/p2/tests/test_hardening.py:345: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpi10armpg/t.db'>
+  open(self.tgt, "wb").write(b"garbage" * 3000)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:347: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpi10armpg/t.db.pre-restore-bbddba927ab446a3a26669b49aa13777'>
+  self.assertTrue(any(open(os.path.join(self.dir, f), "rb").read().startswith(b"garbage") for f in self.pre()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/p2/tests/test_hardening.py:302: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpcuya8hbd/t.db'>
+  h = open(self.tgt, "rb").read(); r0 = self.rows(self.tgt)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/p2/tests/test_hardening.py:275: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpz2j_51bc/t.db'>
+  before = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/p2/tests/test_hardening.py:339: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpw9g5xxlw/t.db.restoring-other'>
+  for f in foreign: open(f, "wb").write(b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:339: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpw9g5xxlw/t.db.verify-copy'>
+  for f in foreign: open(f, "wb").write(b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:339: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpw9g5xxlw/b.db.tmp-foreign'>
+  for f in foreign: open(f, "wb").write(b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:341: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpw9g5xxlw/t.db.restoring-other'>
+  for f in foreign: self.assertEqual(open(f, "rb").read(), b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:341: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpw9g5xxlw/t.db.verify-copy'>
+  for f in foreign: self.assertEqual(open(f, "rb").read(), b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:341: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpw9g5xxlw/b.db.tmp-foreign'>
+  for f in foreign: self.assertEqual(open(f, "rb").read(), b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../tmp/p2/tests/test_hardening.py:322: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpvb5h9kzl/t.db.restoring-742d6ebcbfbd4c7ba27ebf901950a5e9'>
+  d = bytearray(open(dest, "rb").read()); d[4096:] = b"\xff" * (len(d) - 4096); open(dest, "wb").write(d)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:322: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpvb5h9kzl/t.db.restoring-742d6ebcbfbd4c7ba27ebf901950a5e9'>
+  d = bytearray(open(dest, "rb").read()); d[4096:] = b"\xff" * (len(d) - 4096); open(dest, "wb").write(d)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/p2/tests/test_hardening.py:490: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpwj5ei3xt/t.db'>
+  before = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/p2/tests/test_hardening.py:406: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpw5b901c5/t.db-journal'>
+  open(self.tgt + "-journal", "wb").write(b"\x00garbage-not-a-journal" * 50)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:407: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpw5b901c5/t.db'>
+  orig = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:413: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpw5b901c5/t.db.pre-restore-fde62ed9447a4912b7a57750bae86f77.unrecovered-journal'>
+  self.assertEqual(open(os.path.join(self.dir, ev[0]), "rb").read(), b"\x00garbage-not-a-journal" * 50)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/p2/tests/test_hardening.py:427: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpszajautx/t.db'>
+  h = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:429: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpszajautx/t.db'>
+  self.assertEqual(open(self.tgt, "rb").read(), h)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../tmp/p2/tests/test_hardening.py:415: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpk8k51nkt/t.db-journal'>
+  open(self.tgt + "-journal", "wb").write(b"\xffNOTAJOURNAL" * 100)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/p2/tests/test_hardening.py:451: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpe730klb0/gone2.db-journal'>
+  t = os.path.join(self.dir, "gone2.db"); open(t + "-journal", "wb").write(b"orphan")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:457: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpe730klb0/gone2.db-journal'>
+  self.assertFalse(os.path.exists(t)); self.assertEqual(open(t + "-journal", "rb").read(), b"orphan")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................./tmp/p2/tests/test_hardening.py:241: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpj9_r3ygj/b.db'>
+  orig = open(bk, "rb").read(); self.core.enqueue({"later": 1})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/p2/tests/test_hardening.py:243: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpj9_r3ygj/b.db'>
+  self.assertEqual(open(bk, "rb").read(), orig)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../tmp/p2/tests/test_hardening.py:200: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpsz0o7nn7/g.db'>
+  g = os.path.join(self.dir, "g.db"); open(g, "wb").write(b"junk" * 5000)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........................................................................................../tmp/p2/tests/test_orch_process.py:216: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/orch-test-_8y0hpgc/work/as_da035c9cf29646609539/spec.json' mode='r' encoding='UTF-8'>
+  spec = json.load(open(os.path.join(self.orch.workdir, a["assignment_id"], "spec.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........................................../usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 3654 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 3658 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 3664 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......................................................................
+----------------------------------------------------------------------
+Ran 296 tests in 33.783s
+
+OK

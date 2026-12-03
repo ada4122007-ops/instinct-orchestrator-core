@@ -1,0 +1,408 @@
+test_backup_restore_after_disaster (test_core.TestBackupRestore) ... /tmp/audit/fixed/p2/tests/test_core.py:271: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpihb_neo7/t.db'>
+  open(self.path, "wb").write(b"garbage not a database" * 100)   # corruption
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_backup_while_live_consistent (test_core.TestBackupRestore) ... ok
+test_refuses_corrupt_backup (test_core.TestBackupRestore) ... /tmp/audit/fixed/p2/tests/test_core.py:285: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpbyuj3f9g/b.db'>
+  data = bytearray(open(bk, "rb").read()); data[4096:] = b"\xff" * (len(data) - 4096)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_core.py:286: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpbyuj3f9g/bad.db'>
+  bad = os.path.join(self.dir, "bad.db"); open(bad, "wb").write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_claim_empty (test_core.TestConcurrency) ... ok
+test_two_workers_one_task (test_core.TestConcurrency) ... ok
+test_crash_after_commit_state_durable_then_recovers (test_core.TestCrash) ... ok
+test_crash_mid_claim_rolls_back (test_core.TestCrash) ... ok
+test_crash_mid_complete_rolls_back (test_core.TestCrash) ... ok
+test_sigkill_style_many (test_core.TestCrash) ... ok
+test_random_faults (test_core.TestFuzz) ... ok
+test_concurrent_dupes (test_core.TestIdempotency) ... ok
+test_dupes (test_core.TestIdempotency) ... ok
+test_no_key_creates_distinct (test_core.TestIdempotency) ... ok
+test_expiry_exhausts_attempts (test_core.TestLease) ... ok
+test_expiry_recovery_and_stale_worker (test_core.TestLease) ... ok
+test_heartbeat_extends (test_core.TestLease) ... ok
+test_events_append_only (test_core.TestStateMachine) ... ok
+test_every_state_pair_exhaustive (test_core.TestStateMachine)
+Drive every (from,to) pair through the choke point; legal ones pass, others raise. ... ok
+test_illegal_operations (test_core.TestStateMachine) ... ok
+test_legal_paths (test_core.TestStateMachine) ... ok
+test_interface_complete (test_core.TestTransport) ... ok
+test_no_external_deps (test_core.TestTransport) ... /tmp/audit/fixed/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/audit/fixed/p2/taskcore/core.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/audit/fixed/p2/taskcore/backup.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/audit/fixed/p2/taskcore/transport.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_core.py:312: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/audit/fixed/p2/taskcore/__init__.py' mode='r' encoding='UTF-8'>
+  src = "".join(open(f).read() for f in glob.glob(os.path.join(TestCrash.root, "taskcore", "*.py")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_50_plus_tasks_no_loss_no_dupe (test_core.TestVolume) ... ok
+test_crash_between_reservation_and_claim_is_recovered (test_final_audit.TestAssignmentAudit) ... ok
+test_creation_is_audited_and_a_reservation_is_not_a_violation (test_final_audit.TestAssignmentAudit) ... ok
+test_transition_without_a_creation_record_is_a_violation (test_final_audit.TestAssignmentAudit) ... ok
+test_fail_retry_true_cannot_exceed_max_attempts (test_final_audit.TestAttemptBudget) ... ok
+test_graceful_shutdown_on_the_last_attempt_stays_terminal (test_final_audit.TestAttemptBudget) ... ok
+test_graceful_shutdown_with_budget_left_requeues (test_final_audit.TestAttemptBudget) ... ok
+test_nan_in_evidence_still_completes (test_final_audit.TestCompletionPayload) ... ok
+test_unstorable_result_and_evidence_still_complete (test_final_audit.TestCompletionPayload) ... ok
+test_cli_cancel_does_not_disable_the_live_orchestrator (test_final_audit.TestCrossProcessCancel) ... ok
+test_second_operator_without_recovery_leaves_the_owner_alone (test_final_audit.TestCrossProcessCancel) ... ok
+test_deadline_expiry_counts_only_real_terminations (test_final_audit.TestDeadlineAccounting) ... ok
+test_stall_timeout_sets_the_progress_limit (test_final_audit.TestStallTimeout) ... ok
+test_verifier_slower_than_the_lease_still_completes (test_final_audit.TestVerificationLease) ... ok
+test_spec_carries_the_runner_result_cap (test_final_audit.TestWorkerResultCap) ... ok
+test_sigkill_style_during_backup_leaves_source_ok (test_hardening.TestCrashInjection) ... ok
+test_each_corruption_detected (test_hardening.TestInvariantDetection) ... ok
+test_idle_task_holding_lease_detected (test_hardening.TestInvariantDetection) ... ok
+test_missing_task_and_log_gap_detected (test_hardening.TestInvariantDetection) ... ok
+test_verify_reports_corruption (test_hardening.TestInvariantDetection) ... ok
+test_cancelled_running_task_rejects_worker (test_hardening.TestLeaseCleanupRecovery) ... ok
+test_lease_fields_cleared_on_every_exit (test_hardening.TestLeaseCleanupRecovery) ... ok
+test_retry_gets_new_attempt_and_fence_old_rejected (test_hardening.TestLeaseCleanupRecovery) ... ok
+test_active_writer_refuses (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:296: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpin5cptx2/t.db'>
+  h = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:300: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpin5cptx2/t.db'>
+  self.assertEqual(open(self.tgt, "rb").read(), h); self.assertEqual(self.leftovers(), []); self.assertEqual(self.pre(), [])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bad_backup_rejected_before_touching_target (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:288: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpaot20aia/bad.db'>
+  bad = os.path.join(self.dir, "bad.db"); open(bad, "wb").write(b"x" * 9000)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:289: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpaot20aia/t.db'>
+  h = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:291: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpaot20aia/t.db'>
+  self.assertEqual(open(self.tgt, "rb").read(), h); self.assertEqual(self.files().count("t.db-wal"), 0 if not os.path.exists(self.tgt + "-wal") else 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_corrupt_target_can_be_replaced_and_is_preserved (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:345: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpe8ezcl7d/t.db'>
+  open(self.tgt, "wb").write(b"garbage" * 3000)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:347: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpe8ezcl7d/t.db.pre-restore-51e07b863ac04aa6907ea74cbf64504c'>
+  self.assertTrue(any(open(os.path.join(self.dir, f), "rb").read().startswith(b"garbage") for f in self.pre()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_fault_at_each_stage (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:302: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpw0iyhr9q/t.db'>
+  h = open(self.tgt, "rb").read(); r0 = self.rows(self.tgt)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_happy_path_preserves_original_and_clears_stale_wal (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:275: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpshhqw7xz/t.db'>
+  before = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_keep_previous_false (test_hardening.TestRestore) ... ok
+test_restore_does_not_touch_foreign_tmp_files (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:339: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpo8xjo70g/t.db.restoring-other'>
+  for f in foreign: open(f, "wb").write(b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:339: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpo8xjo70g/t.db.verify-copy'>
+  for f in foreign: open(f, "wb").write(b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:339: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpo8xjo70g/b.db.tmp-foreign'>
+  for f in foreign: open(f, "wb").write(b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:341: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpo8xjo70g/t.db.restoring-other'>
+  for f in foreign: self.assertEqual(open(f, "rb").read(), b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:341: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpo8xjo70g/t.db.verify-copy'>
+  for f in foreign: self.assertEqual(open(f, "rb").read(), b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:341: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpo8xjo70g/b.db.tmp-foreign'>
+  for f in foreign: self.assertEqual(open(f, "rb").read(), b"theirs")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_restore_into_missing_target (test_hardening.TestRestore) ... ok
+test_restored_db_usable_and_concurrent_restore_verify (test_hardening.TestRestore) ... ok
+test_same_file_refused (test_hardening.TestRestore) ... ok
+test_staging_copy_corruption_detected (test_hardening.TestRestore) ... /tmp/audit/fixed/p2/tests/test_hardening.py:322: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp7n_y9s1m/t.db.restoring-96f3996778a0477191f5cc3954eb533f'>
+  d = bytearray(open(dest, "rb").read()); d[4096:] = b"\xff" * (len(d) - 4096); open(dest, "wb").write(d)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:322: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp7n_y9s1m/t.db.restoring-96f3996778a0477191f5cc3954eb533f'>
+  d = bytearray(open(dest, "rb").read()); d[4096:] = b"\xff" * (len(d) - 4096); open(dest, "wb").write(d)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unique_staging_names (test_hardening.TestRestore) ... ok
+test_existing_target_rollback_still_works (test_hardening.TestRestoreJournalAndNoOriginal) ... /tmp/audit/fixed/p2/tests/test_hardening.py:490: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmph2r502lm/t.db'>
+  before = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_fault_after_stage_with_journal_keeps_evidence_and_target_recovered (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_invalid_journal_ignored_preserved_and_removed (test_hardening.TestRestoreJournalAndNoOriginal) ... /tmp/audit/fixed/p2/tests/test_hardening.py:406: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpd4d5zac3/t.db-journal'>
+  open(self.tgt + "-journal", "wb").write(b"\x00garbage-not-a-journal" * 50)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:407: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpd4d5zac3/t.db'>
+  orig = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:413: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpd4d5zac3/t.db.pre-restore-83bd9400d8364549a1fcb2961e8ffcf6.unrecovered-journal'>
+  self.assertEqual(open(os.path.join(self.dir, ev[0]), "rb").read(), b"\x00garbage-not-a-journal" * 50)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_keep_previous_false_removes_unrecovered_copies (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_live_writer_with_journal_refused_untouched (test_hardening.TestRestoreJournalAndNoOriginal) ... /tmp/audit/fixed/p2/tests/test_hardening.py:427: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpyc6hi684/t.db'>
+  h = open(self.tgt, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:429: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpyc6hi684/t.db'>
+  self.assertEqual(open(self.tgt, "rb").read(), h)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_original_failed_final_verification_quarantined (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_no_original_fault_after_replace_quarantines_not_leaves_untrusted_db (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_no_original_success_unchanged (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_nonzero_garbage_journal_header (test_hardening.TestRestoreJournalAndNoOriginal) ... /tmp/audit/fixed/p2/tests/test_hardening.py:415: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp09iduseb/t.db-journal'>
+  open(self.tgt + "-journal", "wb").write(b"\xffNOTAJOURNAL" * 100)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_orphan_journal_returned_if_restore_fails (test_hardening.TestRestoreJournalAndNoOriginal) ... /tmp/audit/fixed/p2/tests/test_hardening.py:451: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpaqhny4dm/gone2.db-journal'>
+  t = os.path.join(self.dir, "gone2.db"); open(t + "-journal", "wb").write(b"orphan")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:457: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpaqhny4dm/gone2.db-journal'>
+  self.assertFalse(os.path.exists(t)); self.assertEqual(open(t + "-journal", "rb").read(), b"orphan")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_orphan_journal_without_target_moved_aside_not_applied (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_valid_hot_journal_recovered_preserved_not_applied_to_new_file (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_context_manager (test_hardening.TestSharedCoreThreads) ... ok
+test_dead_thread_connections_reaped (test_hardening.TestSharedCoreThreads) ... ok
+test_each_thread_gets_own_connection_and_close_releases_all (test_hardening.TestSharedCoreThreads) ... ok
+test_fork_use_refused (test_hardening.TestSharedCoreThreads) ... ok
+test_in_memory_and_bad_ctor_rejected (test_hardening.TestSharedCoreThreads) ... ok
+test_independent_cores_same_file_concurrent (test_hardening.TestSharedCoreThreads) ... ok
+test_shared_core_many_threads_no_cross_thread_error (test_hardening.TestSharedCoreThreads) ... ok
+test_duplicate_task_id_clear_error (test_hardening.TestValidation) ... ok
+test_enqueue_inputs (test_hardening.TestValidation) ... ok
+test_unknown_task_notfound (test_hardening.TestValidation) ... ok
+test_worker_and_ids (test_hardening.TestValidation) ... ok
+test_backup_failed_verification_leaves_no_files_or_dest (test_hardening.TestVerifyBackup) ... ok
+test_backup_is_single_self_contained_file (test_hardening.TestVerifyBackup) ... ok
+test_backup_missing_source_and_same_file (test_hardening.TestVerifyBackup) ... ok
+test_backup_never_overwrites_and_cleans_tmp (test_hardening.TestVerifyBackup) ... /tmp/audit/fixed/p2/tests/test_hardening.py:241: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmprk_9nnxx/b.db'>
+  orig = open(bk, "rb").read(); self.core.enqueue({"later": 1})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/audit/fixed/p2/tests/test_hardening.py:243: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmprk_9nnxx/b.db'>
+  self.assertEqual(open(bk, "rb").read(), orig)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_concurrent_verify_and_backup_during_writes (test_hardening.TestVerifyBackup) ... ok
+test_verify_live_wal_db_no_files_created_or_touched (test_hardening.TestVerifyBackup) ... ok
+test_verify_nonexistent_and_garbage_and_wrong_schema (test_hardening.TestVerifyBackup) ... /tmp/audit/fixed/p2/tests/test_hardening.py:200: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpgro59_ai/g.db'>
+  g = os.path.join(self.dir, "g.db"); open(g, "wb").write(b"junk" * 5000)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_verify_sees_uncheckpointed_wal_data (test_hardening.TestVerifyBackup) ... ok
+test_documented_limitation_bearer_tokens (test_hardening.TestWorkerOwnership) ... ok
+test_other_worker_cannot_act_when_identifying_itself (test_hardening.TestWorkerOwnership) ... ok
+test_transport_passes_worker (test_hardening.TestWorkerOwnership) ... ok
+test_bad_payload_is_rejected (test_orch_cli.CliTest) ... ok
+test_cancel_from_cli (test_orch_cli.CliTest) ... ok
+test_idempotent_submit_from_cli (test_orch_cli.CliTest) ... ok
+test_submit_run_status_explain (test_orch_cli.CliTest) ... ok
+test_backup_verify_restore_keeps_both_layers (test_orch_invariants.TestBackupOfCombinedState) ... ok
+test_task_deadline_also_bounds_a_running_attempt (test_orch_invariants.TestHardening) ... ok
+test_task_enqueued_outside_the_orchestrator_is_picked_up (test_orch_invariants.TestHardening) ... ok
+test_unexpected_orchestrator_error_is_isolated_to_one_task (test_orch_invariants.TestHardening) ... ok
+test_verification_metadata_repaired_from_append_only_records (test_orch_invariants.TestHardening) ... ok
+test_assignment_attempt_mismatch (test_orch_invariants.TestInvariantDetection) ... ok
+test_audit_gap_is_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_backoff_on_running_task (test_orch_invariants.TestInvariantDetection) ... ok
+test_completed_without_verification_record (test_orch_invariants.TestInvariantDetection) ... ok
+test_core_invariants_still_checked (test_orch_invariants.TestInvariantDetection) ... ok
+test_external_state_tampering_is_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_healthy_after_normal_work (test_orch_invariants.TestInvariantDetection) ... ok
+test_illegal_logged_transition_is_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_metadata_without_task (test_orch_invariants.TestInvariantDetection) ... ok
+test_two_live_assignments_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_worker_over_capacity (test_orch_invariants.TestInvariantDetection) ... ok
+test_reconcile_abandons_assignment_for_cancelled_task (test_orch_invariants.TestRepairOnRestart) ... ok
+test_reconcile_repairs_assignment_for_completed_task (test_orch_invariants.TestRepairOnRestart) ... ok
+test_command_verifier_timeout_is_a_failure (test_orch_invariants.TestVerifierFaults) ... ok
+test_verification_evidence_is_stored (test_orch_invariants.TestVerifierFaults) ... ok
+test_cancel_cascades_to_dependents (test_orch_lifecycle.TestCancellation) ... ok
+test_cancel_running (test_orch_lifecycle.TestCancellation) ... ok
+test_cancel_terminal_task_is_noop (test_orch_lifecycle.TestCancellation) ... ok
+test_audit_history_shows_each_decision (test_orch_lifecycle.TestHappyPath) ... ok
+test_dispatch_verify_complete (test_orch_lifecycle.TestHappyPath) ... ok
+test_max_inflight_is_respected (test_orch_lifecycle.TestHappyPath) ... ok
+test_one_task_per_attempt_and_no_duplicate_completion (test_orch_lifecycle.TestHappyPath) ... ok
+test_failure_does_not_stop_other_tasks (test_orch_lifecycle.TestRetries) ... ok
+test_permanent_failure_is_terminal (test_orch_lifecycle.TestRetries) ... ok
+test_retry_exhaustion (test_orch_lifecycle.TestRetries) ... ok
+test_retryable_failure_backs_off_then_retries (test_orch_lifecycle.TestRetries) ... ok
+test_duplicate_dispatch_is_prevented (test_orch_lifecycle.TestStalenessAndDuplicates) ... ok
+test_lost_race_marks_assignment (test_orch_lifecycle.TestStalenessAndDuplicates) ... ok
+test_stale_attempt_cannot_complete (test_orch_lifecycle.TestStalenessAndDuplicates) ... ok
+test_force_unregister_fails_inflight_and_retries_elsewhere (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_graceful_close_requeues_inflight (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_idempotent_submit (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_no_worker_then_worker_registered (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_quarantined_worker_gets_no_new_tasks (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_status_report_shape (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_unregister_without_force_refused (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_attempt_timeout_kills_and_retries (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_deadline_before_dispatch_fails_terminal (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_heartbeat_loss_detected (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_progress_stall_can_fail_the_attempt (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_progress_stall_is_recorded (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_worker_heartbeat_prevents_stall (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_broken_verifier_cannot_fake_success (test_orch_lifecycle.TestVerification) ... ok
+test_false_success_is_rejected_and_retried (test_orch_lifecycle.TestVerification) ... ok
+test_missing_result_is_not_success (test_orch_lifecycle.TestVerification) ... ok
+test_reassign_bans_the_failing_worker (test_orch_lifecycle.TestVerification) ... ok
+test_unknown_verifier_is_a_failed_verification (test_orch_lifecycle.TestVerification) ... ok
+test_verification_failure_cap (test_orch_lifecycle.TestVerification) ... ok
+test_verification_terminal_policy (test_orch_lifecycle.TestVerification) ... ok
+test_kinds (test_orch_models.TestFailureClassification) ... ok
+test_normalize (test_orch_models.TestFailureClassification) ... ok
+test_result_digest_stable (test_orch_models.TestFailureClassification) ... ok
+test_decide_permanent_never_retries (test_orch_models.TestRetryPolicy) ... ok
+test_decide_retryable_then_exhausted (test_orch_models.TestRetryPolicy) ... ok
+test_decide_verification_policies (test_orch_models.TestRetryPolicy) ... ok
+test_exponential_and_capped (test_orch_models.TestRetryPolicy) ... ok
+test_validation (test_orch_models.TestRetryPolicy) ... ok
+test_aging_is_deterministic_and_capped (test_orch_models.TestTaskSpec) ... ok
+test_attempts_validation (test_orch_models.TestTaskSpec) ... ok
+test_defaults_and_roundtrip (test_orch_models.TestTaskSpec) ... ok
+test_payload_must_be_json (test_orch_models.TestTaskSpec) ... ok
+test_priority_bounds (test_orch_models.TestTaskSpec) ... ok
+test_requires_and_deps_validation (test_orch_models.TestTaskSpec) ... ok
+test_time_limits_validation (test_orch_models.TestTaskSpec) ... ok
+test_verification_policy_validation (test_orch_models.TestTaskSpec) ... ok
+test_capability_subset (test_orch_models.TestWorkerSpec) ... ok
+test_validation (test_orch_models.TestWorkerSpec) ... ok
+test_crash_is_detected_and_retried_until_exhausted (test_orch_process.TestProcessFailures) ... ok
+test_external_sigkill_is_detected_and_retried (test_orch_process.TestProcessFailures) ... ok
+test_false_success_is_caught_by_independent_verification (test_orch_process.TestProcessFailures) ... ok
+test_heartbeat_loss_kills_the_process (test_orch_process.TestProcessFailures) ... ok
+test_malformed_output (test_orch_process.TestProcessFailures) ... ok
+test_missing_result_file_is_a_crash (test_orch_process.TestProcessFailures) ... ok
+test_retryable_error_then_success (test_orch_process.TestProcessFailures) ... ok
+test_timeout_kills_the_process_group (test_orch_process.TestProcessFailures) ... ok
+test_end_to_end_with_command_verification (test_orch_process.TestProcessSuccess) ... ok
+test_many_tasks_with_two_workers (test_orch_process.TestProcessSuccess) ... ok
+test_inflight_attempt_has_no_lease_authority (test_orch_process.TestWorkerIsolation)
+A worker cannot complete a task by itself: it never sees attempt_id/fence. ... /tmp/audit/fixed/p2/tests/test_orch_process.py:216: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/orch-test-r15n3h3m/work/as_e2daa34d57cb49bab249/spec.json' mode='r' encoding='UTF-8'>
+  spec = json.load(open(os.path.join(self.orch.workdir, a["assignment_id"], "spec.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_worker_gets_no_secrets_and_no_db_path (test_orch_process.TestWorkerIsolation) ... ok
+test_history_survives_and_explains_the_restart (test_orch_recovery.TestAuditAcrossRestart) ... ok
+test_no_task_is_lost_or_double_completed_across_restarts (test_orch_recovery.TestAuditAcrossRestart) ... ok
+test_clean_shutdown_requeues_immediately (test_orch_recovery.TestRestart) ... ok
+test_crash_during_verification_reexecutes (test_orch_recovery.TestRestart) ... ok
+test_crash_while_running_is_adopted_then_requeued (test_orch_recovery.TestRestart) ... ok
+test_reservation_from_a_previous_run_is_lost_race (test_orch_recovery.TestRestart) ... ok
+test_running_task_without_assignment_is_not_lost (test_orch_recovery.TestRestart) ... ok
+test_task_without_orchestration_metadata_is_adopted (test_orch_recovery.TestRestart) ... ok
+test_workers_from_previous_process_are_offline (test_orch_recovery.TestRestart) ... ok
+test_expire_unresponsive (test_orch_registry.TestHealth) ... ok
+test_heartbeat_keeps_worker_online (test_orch_registry.TestHealth) ... ok
+test_heartbeat_on_removed_worker_is_false (test_orch_registry.TestHealth) ... ok
+test_quarantine_after_consecutive_failures_and_recovery (test_orch_registry.TestHealth) ... ok
+test_reset_quarantine (test_orch_registry.TestHealth) ... ok
+test_snapshot_reports_load_and_runner (test_orch_registry.TestHealth) ... ok
+test_success_resets_consecutive_failures (test_orch_registry.TestHealth) ... ok
+test_drain_keeps_runner_and_blocks_dispatch (test_orch_registry.TestRegistration) ... ok
+test_register_and_read_back (test_orch_registry.TestRegistration) ... ok
+test_reregister_updates_metadata (test_orch_registry.TestRegistration) ... ok
+test_unregister_removes_runner_and_worker (test_orch_registry.TestRegistration) ... ok
+test_banned_worker_excluded (test_orch_registry.TestSelection) ... ok
+test_capability_matching (test_orch_registry.TestSelection) ... ok
+test_capacity_respected (test_orch_registry.TestSelection) ... ok
+test_fairness_tiebreak_least_recently_assigned (test_orch_registry.TestSelection) ... ok
+test_lowest_load_ratio_wins (test_orch_registry.TestSelection) ... ok
+test_why_no_worker_reasons (test_orch_registry.TestSelection) ... ok
+test_worker_without_runner_not_selectable (test_orch_registry.TestSelection) ... ok
+test_unstorable_result_fails_verification (test_orch_review_fixes.TestAcceptVerifierEndToEnd) ... ok
+test_nan_result_rejected (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_non_serialisable_result_rejected (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_none_result_rejected (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_plain_json_result_accepted (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_heartbeat_file_stays_one_line (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_oversize_result_rejected_by_runner (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_worker_logs_are_capped (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_workerlib_enforces_result_cap (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_bounded_run_leaves_inflight_status_stays_read_only (test_orch_review_fixes.TestCliShutdownAndReadOnlyStatus) ... ok
+test_inprocess_and_process_classification_agree (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_permanent_kind_survives_process_boundary (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_timeout_kind_survives_process_boundary (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_unserialisable_result_is_malformed_output_not_crash (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_read_only_open_does_not_recover_then_tick_does (test_orch_review_fixes.TestReadOnlyOpen) ... ok
+test_graceful_remains_the_default (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_invalid_policy_rejected (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_kill_kills_without_failing (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_leave_detaches_cleanly_and_recovery_follows_lease_policy (test_orch_review_fixes.TestShutdownPolicy)
+Deep 'leave' regression: not just PID survival. ... /usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 9506 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_leave_detaches_without_killing_or_failing (test_orch_review_fixes.TestShutdownPolicy) ... /usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 9512 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_hanging_callable_fails_verification_not_the_loop (test_orch_review_fixes.TestVerificationTimeoutEndToEnd) ... ok
+test_command_verifier_is_killed_inline_and_lingers_not (test_orch_review_fixes.TestVerificationTimeouts) ... ok
+test_hanging_verifier_times_out_then_backpressure (test_orch_review_fixes.TestVerificationTimeouts) ... ok
+test_timed_out_verifier_gets_cancel_event (test_orch_review_fixes.TestVerificationTimeouts) ... ok
+test_backoff_window (test_orch_scheduler.TestEligibility) ... ok
+test_cycle_rejected_at_submit (test_orch_scheduler.TestEligibility) ... ok
+test_deadline_passed (test_orch_scheduler.TestEligibility) ... ok
+test_dependency_blocks_until_completed (test_orch_scheduler.TestEligibility) ... ok
+test_failed_dependency_is_terminal_for_dependents (test_orch_scheduler.TestEligibility) ... ok
+test_missing_dependency (test_orch_scheduler.TestEligibility) ... ok
+test_no_worker (test_orch_scheduler.TestEligibility) ... ok
+test_ready_task (test_orch_scheduler.TestEligibility) ... ok
+test_explain_no_worker (test_orch_scheduler.TestExplain) ... ok
+test_explain_queued_blocked (test_orch_scheduler.TestExplain) ... ok
+test_explain_reports_queue_position (test_orch_scheduler.TestExplain) ... ok
+test_explain_running_and_failed (test_orch_scheduler.TestExplain) ... ok
+test_explain_unknown_task (test_orch_scheduler.TestExplain) ... ok
+test_aging_bonus_is_capped (test_orch_scheduler.TestOrdering) ... ok
+test_aging_prevents_starvation (test_orch_scheduler.TestOrdering) ... ok
+test_fifo_within_same_priority (test_orch_scheduler.TestOrdering) ... ok
+test_priority_order (test_orch_scheduler.TestOrdering) ... ok
+test_banned_worker_not_reused_after_verification_failure (test_orch_scheduler.TestPlanning) ... ok
+test_blocked_head_does_not_stall_the_queue (test_orch_scheduler.TestPlanning) ... ok
+test_capacity_bounds_dispatch (test_orch_scheduler.TestPlanning) ... ok
+test_per_worker_concurrency (test_orch_scheduler.TestPlanning) ... ok
+test_planner_never_selects_incompatible_worker (test_orch_scheduler.TestPlanning) ... ok
+test_concurrent_submissions_are_all_accepted (test_orch_stability.TestLoad) ... ok
+test_dependency_chain_runs_in_order (test_orch_stability.TestLoad) ... ok
+test_forty_tasks_four_workers_no_loss_no_duplicates (test_orch_stability.TestLoad) ... ok
+test_mixed_failures_leave_no_task_behind (test_orch_stability.TestLoad) ... ok
+test_priority_under_contention (test_orch_stability.TestLoad) ... ok
+test_ticks_from_several_threads_stay_consistent (test_orch_stability.TestLoad) ... ok
+test_restart_with_failures_and_dependencies (test_orch_stability.TestRestartChurn) ... ok
+test_restarts_during_execution_lose_nothing (test_orch_stability.TestRestartChurn) ... ok
+test_create_and_update (test_orch_store.TestAssignments) ... ok
+test_live_loads_and_queries (test_orch_store.TestAssignments) ... ok
+test_only_one_live_assignment_per_task (test_orch_store.TestAssignments) ... ok
+test_transition_illegal_refused (test_orch_store.TestAssignments) ... ok
+test_transition_legal_and_audited (test_orch_store.TestAssignments) ... ok
+test_transition_unknown_assignment (test_orch_store.TestAssignments) ... ok
+test_close_is_idempotent_and_blocks_use (test_orch_store.TestConcurrency) ... ok
+test_many_threads_append_events (test_orch_store.TestConcurrency) ... ok
+test_nested_transaction_refused (test_orch_store.TestConcurrency) ... ok
+test_two_stores_same_file (test_orch_store.TestConcurrency) ... ok
+test_coexists_with_taskcore (test_orch_store.TestSchema) ... ok
+test_reopening_is_idempotent (test_orch_store.TestSchema) ... ok
+test_tables_and_triggers_exist (test_orch_store.TestSchema) ... ok
+test_ban_worker_is_idempotent (test_orch_store.TestTaskMeta) ... ok
+test_put_get_update (test_orch_store.TestTaskMeta) ... ok
+test_put_is_insert_or_ignore (test_orch_store.TestTaskMeta) ... ok
+test_unknown_field_rejected (test_orch_store.TestTaskMeta) ... ok
+test_events_append_only_and_ordered (test_orch_store.TestVerificationAndAudit) ... ok
+test_meta (test_orch_store.TestVerificationAndAudit) ... ok
+test_verification_recorded_and_append_only (test_orch_store.TestVerificationAndAudit) ... ok
+test_mark_other_instance_workers_offline (test_orch_store.TestWorkers) ... ok
+test_put_list_update (test_orch_store.TestWorkers) ... ok
+test_removed_workers_hidden_by_default (test_orch_store.TestWorkers) ... ok
+
+----------------------------------------------------------------------
+Ran 283 tests in 27.863s
+
+OK

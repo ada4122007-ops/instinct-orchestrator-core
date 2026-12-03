@@ -1,0 +1,10 @@
+test_graceful_remains_the_default (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_invalid_policy_rejected (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_kill_kills_without_failing (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_leave_detaches_cleanly_and_recovery_follows_lease_policy (test_orch_review_fixes.TestShutdownPolicy)
+test_bad_payload_is_rejected (test_orch_cli.CliTest) ... ok
+test_cancel_from_cli (test_orch_cli.CliTest) ... ok
+test_idempotent_submit_from_cli (test_orch_cli.CliTest) ... ok
+test_submit_run_status_explain (test_orch_cli.CliTest) ... ok
+Ran 9 tests in 4.259s
+OK

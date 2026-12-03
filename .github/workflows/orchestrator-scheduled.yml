@@ -1,0 +1,159 @@
+name: orchestrator-scheduled
+# The orchestrator service as a scheduled run. PUBLIC-REPO VERSION.
+# This repository holds code only. Everything personal lives in a separate PRIVATE repository
+# (STATE_REPO below):
+#   - branch main:  queue/*.json   (the tasks, edited by the owner)
+#   - branch state: data/...       (task database, results, heartbeat, last logs), written by this job
+# One run = one drain: the service answers everything waiting and exits (exit_when_idle).
+# Submission is idempotent by task id, so an overlapping or repeated run cannot duplicate a task.
+# Nothing task-related is printed to the run log or step summary (a public repo's logs are public).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  push:
+    paths:
+      - ".github/workflows/orchestrator-scheduled.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orchestrator-service
+  cancel-in-progress: false   # never two drains at once; the next one waits
+jobs:
+  drain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      STATE_REPO: ada4122007-ops/instinct-orchestrator-state
+      STATE_BRANCH: state
+      MAX_RUN_SECONDS: "600"
+      STATE_DEPLOY_KEY: ${{ secrets.STATE_DEPLOY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the keys
+        run: |
+          if [ -z "$STATE_DEPLOY_KEY" ]; then
+            echo "::error::STATE_DEPLOY_KEY is not set (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$GROQ_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::No model key is set."
+            exit 1
+          fi
+          python3 --version
+
+      - name: Restore queue and state from the private repo
+        run: |
+          set -eu
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$STATE_DEPLOY_KEY" > "$HOME/.ssh/state_key"
+          chmod 600 "$HOME/.ssh/state_key"
+          ssh-keyscan -t ed25519,rsa github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          echo "GIT_SSH_COMMAND=ssh -i $HOME/.ssh/state_key -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/state_key -o IdentitiesOnly=yes"
+          STATE_CLONE="$RUNNER_TEMP/state-repo"
+          STATE_DIR="$RUNNER_TEMP/orchestrator-state"
+          echo "STATE_CLONE=$STATE_CLONE" >> "$GITHUB_ENV"
+          echo "STATE_DIR=$STATE_DIR" >> "$GITHUB_ENV"
+          echo "CONFIG=$RUNNER_TEMP/config.json" >> "$GITHUB_ENV"
+          echo "LOG=$RUNNER_TEMP/service.log" >> "$GITHUB_ENV"
+          mkdir -p "$STATE_DIR"
+          # A failed clone stops the run: starting from empty state would later overwrite the saved state.
+          git clone --quiet --depth 1 "git@github.com:${STATE_REPO}.git" "$STATE_CLONE"
+          mkdir -p "$STATE_CLONE/queue"
+          if git -C "$STATE_CLONE" fetch --quiet --depth 1 origin "refs/heads/$STATE_BRANCH" 2>/dev/null; then
+            (cd "$STATE_CLONE" && git archive FETCH_HEAD) | tar -x -C "$STATE_DIR"
+            echo "restored state"
+          else
+            echo "::notice::no $STATE_BRANCH branch yet: this run starts from empty state"
+          fi
+
+      - name: Prepare the run (config + queue)
+        run: |
+          python3 -m orchestrator.actions_run prepare --state "$STATE_DIR" --queue "$STATE_CLONE/queue" \
+            --config-out "$CONFIG" --max-run-seconds "$MAX_RUN_SECONDS" > "$RUNNER_TEMP/prepare.log" 2>&1 || {
+              echo "::error::prepare failed (details in the private state repo after this run)"; cp "$RUNNER_TEMP/prepare.log" "$STATE_DIR/prepare.log"; exit 1; }
+          echo "prepared"
+
+      - name: Drain the queue
+        run: |
+          echo "ORCH_RUN_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+          rc=0
+          python3 -m orchestrator.service "$CONFIG" > "$LOG" 2>&1 || rc=$?
+          echo "ORCH_SERVICE_EXIT=$rc" >> "$GITHUB_ENV"
+          echo "service exited rc=$rc"
+
+      - name: Health and results (private details stay in the state repo)
+        if: always()
+        run: |
+          mkdir -p "$STATE_DIR/logs"
+          rc=0
+          python3 -m orchestrator.actions_run report --state "$STATE_DIR" \
+            --since "${ORCH_RUN_STARTED_AT:-0}" > "$STATE_DIR/logs/last_report.txt" 2>&1 || rc=$?
+          python3 -m orchestrator.status --config "$CONFIG" >> "$STATE_DIR/logs/last_report.txt" 2>&1 || true
+          echo "ORCH_REPORT_EXIT=$rc" >> "$GITHUB_ENV"
+          if [ "$rc" = "0" ]; then echo "health: OK" >> "$GITHUB_STEP_SUMMARY"
+          else echo "health: PROBLEM (read logs/last_report.txt on the state branch of the private repo)" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Check no key reached the log
+        if: always()
+        run: |
+          for name in GEMINI_API_KEY GROQ_API_KEY OPENROUTER_API_KEY; do
+            value=$(printenv "$name" || true)
+            if [ -n "$value" ] && [ -f "$LOG" ] && grep -qF -- "$value" "$LOG"; then
+              echo "::error::$name appears in the service log; the log is not saved"
+              rm -f "$LOG"
+              exit 1
+            fi
+          done
+          [ -f "$LOG" ] && cp "$LOG" "$STATE_DIR/logs/service.log" || true
+          echo "no key in the log"
+
+      - name: Check the state database before saving it
+        id: dbcheck
+        if: always()
+        run: python3 -m orchestrator.actions_run checkpoint --state "$STATE_DIR"
+
+      - name: Save state to the private repo
+        if: always() && steps.dbcheck.outcome == 'success'
+        run: |
+          set -eu
+          if [ ! -d "$STATE_DIR/data" ]; then
+            echo "::warning::no state directory to save"
+            exit 0
+          fi
+          cd "$STATE_CLONE"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/state.index"
+          export GIT_AUTHOR_NAME="orchestrator-bot"
+          export GIT_AUTHOR_EMAIL="orchestrator-bot@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git --work-tree="$STATE_DIR" add -A
+          tree=$(git write-tree)
+          stamp=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+          commit=$(git commit-tree "$tree" -m "state: ${stamp} (run ${GITHUB_RUN_ID})")
+          git push --force origin "$commit:refs/heads/$STATE_BRANCH" --quiet
+          echo "saved state"
+
+      - name: Remove the deploy key from the runner
+        if: always()
+        run: rm -f "$HOME/.ssh/state_key"
+
+      # No artifact upload: artifacts of a public repository are downloadable by any GitHub user.
+
+      - name: Fail the run when the service or its report failed
+        if: always()
+        run: |
+          echo "service exit ${ORCH_SERVICE_EXIT:-?}, report exit ${ORCH_REPORT_EXIT:-?}"
+          if [ "${ORCH_SERVICE_EXIT:-1}" != "0" ]; then
+            echo "::error::the service exited non-zero; read logs/service.log on the state branch of the private repo"
+            exit 1
+          fi
+          if [ "${ORCH_REPORT_EXIT:-1}" != "0" ]; then
+            echo "::error::the run report found a problem; read logs/last_report.txt on the state branch of the private repo"
+            exit 1
+          fi

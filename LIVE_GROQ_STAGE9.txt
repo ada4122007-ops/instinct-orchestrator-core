@@ -1,0 +1,60 @@
+Stage 9 live runs 2026-12-01 (keys masked). Scenarios: single (Gemini model 404 -> Groq), fallback (pipeline, bad Gemini model names -> Groq), reviewer (Gemini workers, Groq reviewer)
+
+=== groq direct (4 calls)
+OK 0.45s '{"answer":"391"}'
+OK 0.34s '{"answer":"Canberra"}'
+OK 0.41s '{"answer":"12"}'
+OK 0.41s '{"answer":"tac"}'
+
+=== single
+service run finished: idle
+issue #1: verified answer posted, closed
+rc=0 0.9s state=closed
+<!-- orchestrator-result:v1 issue=1 status=completed -->
+**Answer** (verified)
+
+The three numbers are 17, 23, and 391. Their sum is 431.
+
+---
+model `groq/openai/gpt-oss-120b` (fell back: `gemini-2.5-flash` skipped (permanent)) · verifier `nonempty_answer` passed · attempts 1 · task `issue-1`
+
+=== fallback
+issue #1: pipeline completed in 4.2s, 6 model calls, reviewer verdict parse: first
+issue #1: verified answer posted, closed
+reviewer verdict parse paths this run: first=1 repair=0 unstructured=0
+rc=0 4.3s state=closed
+<!-- orchestrator-result:v1 issue=1 status=completed -->
+**Answer** (verified, mode: pipeline)
+
+391, 551, 942
+
+---
+**Mode: pipeline** (planner, steps, reviewer)
+- planner: completed, verifier `role:planner` passed
+- step 1 `s1` (Calculate 17 multiplied by 23.): completed, verifier `role:worker` passed
+- step 2 `s2` (Calculate 29 multiplied by 19.): completed, verifier `role:worker` passed
+- step 3 `s3` (Add the two products obtained in steps s1 and s2.): completed, verifier `role:worker` passed
+- step 4 `s4` (Return the final answer as a JSON object containing the three numbers (391, 551, 942) and the sum in the format: {"answe): completed, verifier `role:worker` passed
+- review 1: **accept** [verdict parsed: first call] (rejection had no specific checkable defect (formatting-only objection); treated as accept)
+models used: `groq/openai/gpt-oss-120b` · model calls 6 · 4.2s
+fallbacks: planner: `gemini-2.5-flash` skipped (permanent); planner: `gemini-2.0-flash-nonexistent` skipped (permanent)
+
+=== reviewer
+issue #1: pipeline completed in 4.6s, 6 model calls, reviewer verdict parse: first
+issue #1: verified answer posted, closed
+reviewer verdict parse paths this run: first=1 repair=0 unstructured=0
+rc=0 4.6s state=closed
+<!-- orchestrator-result:v1 issue=1 status=completed -->
+**Answer** (verified, mode: pipeline)
+
+17*23=391, 29*19=551, and their sum is 942.
+
+---
+**Mode: pipeline** (planner, steps, reviewer)
+- planner: completed, verifier `role:planner` passed
+- step 1 `s1` (Calculate 17 multiplied by 23, which is 391.): completed, verifier `role:worker` passed
+- step 2 `s2` (Calculate 29 multiplied by 19, which is 551.): completed, verifier `role:worker` passed
+- step 3 `s3` (Add 391 and 551 to get the final sum, which is 942.): completed, verifier `role:worker` passed
+- step 4 `s4` (Construct the final answer string containing the numbers 391, 551, and their sum 942.): completed, verifier `role:worker` passed
+- review 1: **accept** [verdict parsed: first call] (rejection had no specific checkable defect (formatting-only objection); treated as accept)
+models used: `gemini-3.1-flash-lite`, `groq/openai/gpt-oss-120b` · model calls 6 · 4.6s

@@ -1,0 +1,29 @@
+test_backup_restore_after_disaster (tests.test_core.TestBackupRestore) ... ok
+test_backup_while_live_consistent (tests.test_core.TestBackupRestore) ... ok
+test_refuses_corrupt_backup (tests.test_core.TestBackupRestore) ... ok
+test_claim_empty (tests.test_core.TestConcurrency) ... ok
+test_two_workers_one_task (tests.test_core.TestConcurrency) ... ok
+test_crash_after_commit_state_durable_then_recovers (tests.test_core.TestCrash) ... ok
+test_crash_mid_claim_rolls_back (tests.test_core.TestCrash) ... ok
+test_crash_mid_complete_rolls_back (tests.test_core.TestCrash) ... ok
+test_sigkill_style_many (tests.test_core.TestCrash) ... ok
+test_random_faults (tests.test_core.TestFuzz) ... ok
+test_concurrent_dupes (tests.test_core.TestIdempotency) ... ok
+test_dupes (tests.test_core.TestIdempotency) ... ok
+test_no_key_creates_distinct (tests.test_core.TestIdempotency) ... ok
+test_expiry_exhausts_attempts (tests.test_core.TestLease) ... ok
+test_expiry_recovery_and_stale_worker (tests.test_core.TestLease) ... ok
+test_heartbeat_extends (tests.test_core.TestLease) ... ok
+test_events_append_only (tests.test_core.TestStateMachine) ... ok
+test_every_state_pair_exhaustive (tests.test_core.TestStateMachine)
+Drive every (from,to) pair through the choke point; legal ones pass, others raise. ... ok
+test_illegal_operations (tests.test_core.TestStateMachine) ... ok
+test_legal_paths (tests.test_core.TestStateMachine) ... ok
+test_interface_complete (tests.test_core.TestTransport) ... ok
+test_no_external_deps (tests.test_core.TestTransport) ... ok
+test_50_plus_tasks_no_loss_no_dupe (tests.test_core.TestVolume) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 6.294s
+
+OK

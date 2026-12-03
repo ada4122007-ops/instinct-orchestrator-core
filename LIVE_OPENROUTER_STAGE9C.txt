@@ -1,0 +1,28 @@
+Stage 9c live OpenRouter runs 2026-12-01 (keys masked)
+=== client alone
+nvidia/nemotron-3.5-super-vl:free OK 1.72s '{"answer": "391"}'
+nvidia/nemotron-3.5-super-vl:free OK 1.23s '{"answer": "Canberra"}'
+baidu/ernie-5.5-flash-preview:free ERR 0.36s ModelAPIError retryable openrouter API error (HTTP 429, retryable): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"baidu/ernie-5.5-flash-preview:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces
+baidu/ernie-5.5-flash-preview:free ERR 0.78s ModelAPIError retryable openrouter API error (HTTP 429, retryable): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"baidu/ernie-5.5-flash-preview:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces
+google/gemma-4-31b-it:free ERR 0.10s ModelAPIError retryable openrouter API error (HTTP 429, retryable): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default
+google/gemma-4-31b-it:free ERR 0.12s ModelAPIError retryable openrouter API error (HTTP 429, retryable): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default
+
+=== pipeline, Gemini and Groq forced to fail, gemma 429 first
+issue #1: pipeline completed in 19.9s, 5 model calls, reviewer verdict parse: first
+issue #1: verified answer posted, closed
+reviewer verdict parse paths this run: first=1 repair=0 unstructured=0
+rc=0 19.9s state=closed
+<!-- orchestrator-result:v1 issue=1 status=completed -->
+**Answer** (verified, mode: pipeline)
+
+17*23 = 391, 29*19 = 551, sum = 942
+
+---
+**Mode: pipeline** (planner, steps, reviewer)
+- planner: completed, verifier `role:planner` passed
+- step 1 `s1` (Compute 17 multiplied by 23.): completed, verifier `role:worker` passed
+- step 2 `s2` (Compute 29 multiplied by 19.): completed, verifier `role:worker` passed
+- step 3 `s3` (Add the two products from the previous steps and provide the final answer listing the two products and their sum.): completed, verifier `role:worker` passed
+- review 1: **accept** [verdict parsed: first call]
+models used: `openrouter/nvidia/nemotron-3.5-super-vl:free` · model calls 5 · 19.9s
+fallbacks: planner: `gemini-2.5-flash` skipped (permanent); planner: `gemini-bogus` skipped (permanent); planner: `groq/bogus/groq-model` skipped (permanent); planner: `openrouter/google/gemma-4-31b-it:free` skipped (retryable); step-1: `openrouter/google/gemma-4-31b-it:free` skipped (retryable); step-2: `openrouter/google/gemma-4-31b-it:free` skipped (retryable); step-3: `openrouter/google/gemma-4-31b-it:free` skipped (retryable); review-1: `openrouter/google/gemma-4-31b-it:free` skipped (retryable)

@@ -1,0 +1,82 @@
+P2 FULL SUITE - post E1 ownership hardening - 2026-11-29 21:02:27 UTC
+
+== test_core
+Ran 23 tests in 9.390s
+
+OK
+
+== test_final_audit
+Ran 14 tests in 1.144s
+
+OK
+
+== test_hardening
+Ran 54 tests in 2.039s
+
+OK
+
+== test_orch_cli
+Ran 4 tests in 0.555s
+
+OK
+
+== test_orch_invariants
+Ran 20 tests in 1.600s
+
+OK
+
+== test_orch_lifecycle
+Ran 34 tests in 0.517s
+
+OK
+
+== test_orch_models
+Ran 18 tests in 0.003s
+
+OK
+
+== test_orch_process
+Ran 12 tests in 3.445s
+
+OK
+
+== test_orch_recovery
+Ran 9 tests in 0.228s
+
+OK
+
+== test_orch_registry
+Ran 18 tests in 0.083s
+
+OK
+
+== test_orch_review_fixes
+Ran 24 tests in 10.816s
+
+OK
+
+== test_orch_scheduler
+Ran 22 tests in 0.212s
+
+OK
+
+== test_orch_stability
+Ran 8 tests in 1.286s
+
+OK
+
+== test_orch_store
+Ran 23 tests in 0.211s
+
+OK
+
+== test_p2_ownership_and_deps
+Ran 13 tests in 0.514s
+
+OK
+
+== test_p2_ownership_hardening
+Ran 6 tests in 4.382s
+
+OK
+

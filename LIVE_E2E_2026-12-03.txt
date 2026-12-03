@@ -1,0 +1,37 @@
+Live end-to-end run - 2026-12-03, 09:25-09:35 EET
+Machine: the operator's sandbox (no VPS, no new account, free Gemini tier only)
+
+Service: orchestrator.service with model=gemini, gemini_model=gemini-3.1-flash-lite,
+one model worker, HTTP API on loopback with a bearer token.
+
+1) First run (before the two fixes below), task live-a:
+   POST /tasks                    -> {"id": "live-a", "state": "submitted"}
+   GET  /tasks/live-a             -> running, then failed after 2 attempts
+   GET  /tasks/live-a/result      -> failure_kind malformed_output:
+        model reply has no 'answer' key (keys: ['result'])
+   POST /tasks (unauthorized email effect) -> HTTP 400
+        {"error": "effect not authorized: email on x@example.com"}
+
+2) Second run (after the wrong-shape repair), task live-c:
+   parsed correctly, then failed as verification_failed:
+        answer 51 != expected '51'
+
+3) Third run (after both fixes), task live-d:
+   POST /tasks                    -> {"id": "live-d", "state": "submitted"}
+   GET  /tasks/live-d             -> completed, attempts 1
+   GET  /tasks/live-d/result      ->
+     {"status": "completed", "attempts": 1,
+      "output": {"answer": 51, "model": "gemini", "output_chars": 18, "prompt_chars": 47,
+                 "repaired": true},
+      "verification": {"verifier": "expected_answer", "passed": true, "reasons": []}}
+   POST /tasks (unauthorized email effect) -> HTTP 400
+        {"error": "effect not authorized: email on x@example.com"}
+
+The two defects this run found, both fixed and tested:
+  - a model that answers correctly in the wrong shape ({"result": 51}) failed the task
+    twice; the worker now makes one repair call (1af3387)
+  - the expected-answer verifier compared Python types, so the number 51 did not match
+    the text "51" (215f463)
+
+Everything ran as the operator's own user, wrote only under a temporary base_dir, and the
+service stopped cleanly on SIGTERM ("service stopped: signal"). No paid API was called.

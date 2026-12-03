@@ -1,0 +1,353 @@
+P2 FULL SUITE (v4) - unittest, python3 3.10.12, 2026-11-30T03:10:47Z
+
+== per module ==
+test_core                                Ran 23 tests in 7.092s OK 
+test_final_audit                         Ran 14 tests in 1.127s OK 
+test_hardening                           Ran 54 tests in 1.968s OK 
+test_orch_cli                            Ran 4 tests in 0.437s OK 
+test_orch_invariants                     Ran 20 tests in 1.603s OK 
+test_orch_lifecycle                      Ran 34 tests in 0.508s OK 
+test_orch_models                         Ran 18 tests in 0.003s OK 
+test_orch_process                        Ran 12 tests in 3.381s OK 
+test_orch_recovery                       Ran 9 tests in 0.230s OK 
+test_orch_registry                       Ran 18 tests in 0.087s OK 
+test_orch_review_fixes                   Ran 24 tests in 10.757s OK 
+test_orch_scheduler                      Ran 22 tests in 0.215s OK 
+test_orch_stability                      Ran 8 tests in 1.196s OK 
+test_orch_store                          Ran 23 tests in 0.235s OK 
+test_p2_ownership_and_deps               Ran 13 tests in 0.523s OK 
+test_p2_ownership_hardening              Ran 6 tests in 4.382s OK 
+test_p2_recovery_terminate_hardening     Ran 7 tests in 1.571s OK 
+
+== full discover run (verbose) ==
+ok
+test_backup_while_live_consistent (test_core.TestBackupRestore) ... ok
+ok
+test_claim_empty (test_core.TestConcurrency) ... ok
+test_two_workers_one_task (test_core.TestConcurrency) ... ok
+test_crash_after_commit_state_durable_then_recovers (test_core.TestCrash) ... ok
+test_crash_mid_claim_rolls_back (test_core.TestCrash) ... ok
+test_crash_mid_complete_rolls_back (test_core.TestCrash) ... ok
+test_sigkill_style_many (test_core.TestCrash) ... ok
+test_random_faults (test_core.TestFuzz) ... ok
+test_concurrent_dupes (test_core.TestIdempotency) ... ok
+test_dupes (test_core.TestIdempotency) ... ok
+test_no_key_creates_distinct (test_core.TestIdempotency) ... ok
+test_expiry_exhausts_attempts (test_core.TestLease) ... ok
+test_expiry_recovery_and_stale_worker (test_core.TestLease) ... ok
+test_heartbeat_extends (test_core.TestLease) ... ok
+test_events_append_only (test_core.TestStateMachine) ... ok
+test_every_state_pair_exhaustive (test_core.TestStateMachine)
+Drive every (from,to) pair through the choke point; legal ones pass, others raise. ... ok
+test_illegal_operations (test_core.TestStateMachine) ... ok
+test_legal_paths (test_core.TestStateMachine) ... ok
+test_interface_complete (test_core.TestTransport) ... ok
+ok
+test_50_plus_tasks_no_loss_no_dupe (test_core.TestVolume) ... ok
+test_crash_between_reservation_and_claim_is_recovered (test_final_audit.TestAssignmentAudit) ... ok
+test_creation_is_audited_and_a_reservation_is_not_a_violation (test_final_audit.TestAssignmentAudit) ... ok
+test_transition_without_a_creation_record_is_a_violation (test_final_audit.TestAssignmentAudit) ... ok
+test_fail_retry_true_cannot_exceed_max_attempts (test_final_audit.TestAttemptBudget) ... ok
+test_graceful_shutdown_on_the_last_attempt_stays_terminal (test_final_audit.TestAttemptBudget) ... ok
+test_graceful_shutdown_with_budget_left_requeues (test_final_audit.TestAttemptBudget) ... ok
+test_nan_in_evidence_still_completes (test_final_audit.TestCompletionPayload) ... ok
+test_unstorable_result_and_evidence_still_complete (test_final_audit.TestCompletionPayload) ... ok
+test_cli_cancel_is_refused_while_another_orchestrator_owns_the_db (test_final_audit.TestCrossProcessCancel) ... ok
+test_second_operator_cannot_acquire_ownership_or_mutate (test_final_audit.TestCrossProcessCancel) ... ok
+test_deadline_expiry_counts_only_real_terminations (test_final_audit.TestDeadlineAccounting) ... ok
+test_stall_timeout_sets_the_progress_limit (test_final_audit.TestStallTimeout) ... ok
+test_verifier_slower_than_the_lease_still_completes (test_final_audit.TestVerificationLease) ... ok
+test_spec_carries_the_runner_result_cap (test_final_audit.TestWorkerResultCap) ... ok
+test_sigkill_style_during_backup_leaves_source_ok (test_hardening.TestCrashInjection) ... ok
+test_each_corruption_detected (test_hardening.TestInvariantDetection) ... ok
+test_idle_task_holding_lease_detected (test_hardening.TestInvariantDetection) ... ok
+test_missing_task_and_log_gap_detected (test_hardening.TestInvariantDetection) ... ok
+test_verify_reports_corruption (test_hardening.TestInvariantDetection) ... ok
+test_cancelled_running_task_rejects_worker (test_hardening.TestLeaseCleanupRecovery) ... ok
+test_lease_fields_cleared_on_every_exit (test_hardening.TestLeaseCleanupRecovery) ... ok
+test_retry_gets_new_attempt_and_fence_old_rejected (test_hardening.TestLeaseCleanupRecovery) ... ok
+ok
+ok
+ok
+ok
+ok
+test_keep_previous_false (test_hardening.TestRestore) ... ok
+ok
+test_restore_into_missing_target (test_hardening.TestRestore) ... ok
+test_restored_db_usable_and_concurrent_restore_verify (test_hardening.TestRestore) ... ok
+test_same_file_refused (test_hardening.TestRestore) ... ok
+ok
+test_unique_staging_names (test_hardening.TestRestore) ... ok
+ok
+test_fault_after_stage_with_journal_keeps_evidence_and_target_recovered (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+ok
+test_keep_previous_false_removes_unrecovered_copies (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+ok
+test_no_original_failed_final_verification_quarantined (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_no_original_fault_after_replace_quarantines_not_leaves_untrusted_db (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_no_original_success_unchanged (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+ok
+ok
+test_orphan_journal_without_target_moved_aside_not_applied (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_valid_hot_journal_recovered_preserved_not_applied_to_new_file (test_hardening.TestRestoreJournalAndNoOriginal) ... ok
+test_context_manager (test_hardening.TestSharedCoreThreads) ... ok
+test_dead_thread_connections_reaped (test_hardening.TestSharedCoreThreads) ... ok
+test_each_thread_gets_own_connection_and_close_releases_all (test_hardening.TestSharedCoreThreads) ... ok
+test_fork_use_refused (test_hardening.TestSharedCoreThreads) ... ok
+test_in_memory_and_bad_ctor_rejected (test_hardening.TestSharedCoreThreads) ... ok
+test_independent_cores_same_file_concurrent (test_hardening.TestSharedCoreThreads) ... ok
+test_shared_core_many_threads_no_cross_thread_error (test_hardening.TestSharedCoreThreads) ... ok
+test_duplicate_task_id_clear_error (test_hardening.TestValidation) ... ok
+test_enqueue_inputs (test_hardening.TestValidation) ... ok
+test_unknown_task_notfound (test_hardening.TestValidation) ... ok
+test_worker_and_ids (test_hardening.TestValidation) ... ok
+test_backup_failed_verification_leaves_no_files_or_dest (test_hardening.TestVerifyBackup) ... ok
+test_backup_is_single_self_contained_file (test_hardening.TestVerifyBackup) ... ok
+test_backup_missing_source_and_same_file (test_hardening.TestVerifyBackup) ... ok
+ok
+test_concurrent_verify_and_backup_during_writes (test_hardening.TestVerifyBackup) ... ok
+test_verify_live_wal_db_no_files_created_or_touched (test_hardening.TestVerifyBackup) ... ok
+ok
+test_verify_sees_uncheckpointed_wal_data (test_hardening.TestVerifyBackup) ... ok
+test_documented_limitation_bearer_tokens (test_hardening.TestWorkerOwnership) ... ok
+test_other_worker_cannot_act_when_identifying_itself (test_hardening.TestWorkerOwnership) ... ok
+test_transport_passes_worker (test_hardening.TestWorkerOwnership) ... ok
+test_bad_payload_is_rejected (test_orch_cli.CliTest) ... ok
+test_cancel_from_cli (test_orch_cli.CliTest) ... ok
+test_idempotent_submit_from_cli (test_orch_cli.CliTest) ... ok
+test_submit_run_status_explain (test_orch_cli.CliTest) ... ok
+test_backup_verify_restore_keeps_both_layers (test_orch_invariants.TestBackupOfCombinedState) ... ok
+test_task_deadline_also_bounds_a_running_attempt (test_orch_invariants.TestHardening) ... ok
+test_task_enqueued_outside_the_orchestrator_is_picked_up (test_orch_invariants.TestHardening) ... ok
+test_unexpected_orchestrator_error_is_isolated_to_one_task (test_orch_invariants.TestHardening) ... ok
+test_verification_metadata_repaired_from_append_only_records (test_orch_invariants.TestHardening) ... ok
+test_assignment_attempt_mismatch (test_orch_invariants.TestInvariantDetection) ... ok
+test_audit_gap_is_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_backoff_on_running_task (test_orch_invariants.TestInvariantDetection) ... ok
+test_completed_without_verification_record (test_orch_invariants.TestInvariantDetection) ... ok
+test_core_invariants_still_checked (test_orch_invariants.TestInvariantDetection) ... ok
+test_external_state_tampering_is_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_healthy_after_normal_work (test_orch_invariants.TestInvariantDetection) ... ok
+test_illegal_logged_transition_is_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_metadata_without_task (test_orch_invariants.TestInvariantDetection) ... ok
+test_two_live_assignments_detected (test_orch_invariants.TestInvariantDetection) ... ok
+test_worker_over_capacity (test_orch_invariants.TestInvariantDetection) ... ok
+test_reconcile_abandons_assignment_for_cancelled_task (test_orch_invariants.TestRepairOnRestart) ... ok
+test_reconcile_repairs_assignment_for_completed_task (test_orch_invariants.TestRepairOnRestart) ... ok
+test_command_verifier_timeout_is_a_failure (test_orch_invariants.TestVerifierFaults) ... ok
+test_verification_evidence_is_stored (test_orch_invariants.TestVerifierFaults) ... ok
+test_cancel_cascades_to_dependents (test_orch_lifecycle.TestCancellation) ... ok
+test_cancel_running (test_orch_lifecycle.TestCancellation) ... ok
+test_cancel_terminal_task_is_noop (test_orch_lifecycle.TestCancellation) ... ok
+test_audit_history_shows_each_decision (test_orch_lifecycle.TestHappyPath) ... ok
+test_dispatch_verify_complete (test_orch_lifecycle.TestHappyPath) ... ok
+test_max_inflight_is_respected (test_orch_lifecycle.TestHappyPath) ... ok
+test_one_task_per_attempt_and_no_duplicate_completion (test_orch_lifecycle.TestHappyPath) ... ok
+test_failure_does_not_stop_other_tasks (test_orch_lifecycle.TestRetries) ... ok
+test_permanent_failure_is_terminal (test_orch_lifecycle.TestRetries) ... ok
+test_retry_exhaustion (test_orch_lifecycle.TestRetries) ... ok
+test_retryable_failure_backs_off_then_retries (test_orch_lifecycle.TestRetries) ... ok
+test_duplicate_dispatch_is_prevented (test_orch_lifecycle.TestStalenessAndDuplicates) ... ok
+test_lost_race_marks_assignment (test_orch_lifecycle.TestStalenessAndDuplicates) ... ok
+test_stale_attempt_cannot_complete (test_orch_lifecycle.TestStalenessAndDuplicates) ... ok
+test_force_unregister_fails_inflight_and_retries_elsewhere (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_graceful_close_requeues_inflight (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_idempotent_submit (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_no_worker_then_worker_registered (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_quarantined_worker_gets_no_new_tasks (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_status_report_shape (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_unregister_without_force_refused (test_orch_lifecycle.TestSubmissionAndWorkers) ... ok
+test_attempt_timeout_kills_and_retries (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_deadline_before_dispatch_fails_terminal (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_heartbeat_loss_detected (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_progress_stall_can_fail_the_attempt (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_progress_stall_is_recorded (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_worker_heartbeat_prevents_stall (test_orch_lifecycle.TestTimeoutsAndStalls) ... ok
+test_broken_verifier_cannot_fake_success (test_orch_lifecycle.TestVerification) ... ok
+test_false_success_is_rejected_and_retried (test_orch_lifecycle.TestVerification) ... ok
+test_missing_result_is_not_success (test_orch_lifecycle.TestVerification) ... ok
+test_reassign_bans_the_failing_worker (test_orch_lifecycle.TestVerification) ... ok
+test_unknown_verifier_is_a_failed_verification (test_orch_lifecycle.TestVerification) ... ok
+test_verification_failure_cap (test_orch_lifecycle.TestVerification) ... ok
+test_verification_terminal_policy (test_orch_lifecycle.TestVerification) ... ok
+test_kinds (test_orch_models.TestFailureClassification) ... ok
+test_normalize (test_orch_models.TestFailureClassification) ... ok
+test_result_digest_stable (test_orch_models.TestFailureClassification) ... ok
+test_decide_permanent_never_retries (test_orch_models.TestRetryPolicy) ... ok
+test_decide_retryable_then_exhausted (test_orch_models.TestRetryPolicy) ... ok
+test_decide_verification_policies (test_orch_models.TestRetryPolicy) ... ok
+test_exponential_and_capped (test_orch_models.TestRetryPolicy) ... ok
+test_validation (test_orch_models.TestRetryPolicy) ... ok
+test_aging_is_deterministic_and_capped (test_orch_models.TestTaskSpec) ... ok
+test_attempts_validation (test_orch_models.TestTaskSpec) ... ok
+test_defaults_and_roundtrip (test_orch_models.TestTaskSpec) ... ok
+test_payload_must_be_json (test_orch_models.TestTaskSpec) ... ok
+test_priority_bounds (test_orch_models.TestTaskSpec) ... ok
+test_requires_and_deps_validation (test_orch_models.TestTaskSpec) ... ok
+test_time_limits_validation (test_orch_models.TestTaskSpec) ... ok
+test_verification_policy_validation (test_orch_models.TestTaskSpec) ... ok
+test_capability_subset (test_orch_models.TestWorkerSpec) ... ok
+test_validation (test_orch_models.TestWorkerSpec) ... ok
+test_crash_is_detected_and_retried_until_exhausted (test_orch_process.TestProcessFailures) ... ok
+test_external_sigkill_is_detected_and_retried (test_orch_process.TestProcessFailures) ... ok
+test_false_success_is_caught_by_independent_verification (test_orch_process.TestProcessFailures) ... ok
+test_heartbeat_loss_kills_the_process (test_orch_process.TestProcessFailures) ... ok
+test_malformed_output (test_orch_process.TestProcessFailures) ... ok
+test_missing_result_file_is_a_crash (test_orch_process.TestProcessFailures) ... ok
+test_retryable_error_then_success (test_orch_process.TestProcessFailures) ... ok
+test_timeout_kills_the_process_group (test_orch_process.TestProcessFailures) ... ok
+test_end_to_end_with_command_verification (test_orch_process.TestProcessSuccess) ... ok
+test_many_tasks_with_two_workers (test_orch_process.TestProcessSuccess) ... ok
+test_inflight_attempt_has_no_lease_authority (test_orch_process.TestWorkerIsolation)
+ok
+test_worker_gets_no_secrets_and_no_db_path (test_orch_process.TestWorkerIsolation) ... ok
+test_history_survives_and_explains_the_restart (test_orch_recovery.TestAuditAcrossRestart) ... ok
+test_no_task_is_lost_or_double_completed_across_restarts (test_orch_recovery.TestAuditAcrossRestart) ... ok
+test_clean_shutdown_requeues_immediately (test_orch_recovery.TestRestart) ... ok
+test_crash_during_verification_reexecutes (test_orch_recovery.TestRestart) ... ok
+test_crash_while_running_is_adopted_then_requeued (test_orch_recovery.TestRestart) ... ok
+test_reservation_from_a_previous_run_is_lost_race (test_orch_recovery.TestRestart) ... ok
+test_running_task_without_assignment_is_not_lost (test_orch_recovery.TestRestart) ... ok
+test_task_without_orchestration_metadata_is_adopted (test_orch_recovery.TestRestart) ... ok
+test_workers_from_previous_process_are_offline (test_orch_recovery.TestRestart) ... ok
+test_expire_unresponsive (test_orch_registry.TestHealth) ... ok
+test_heartbeat_keeps_worker_online (test_orch_registry.TestHealth) ... ok
+test_heartbeat_on_removed_worker_is_false (test_orch_registry.TestHealth) ... ok
+test_quarantine_after_consecutive_failures_and_recovery (test_orch_registry.TestHealth) ... ok
+test_reset_quarantine (test_orch_registry.TestHealth) ... ok
+test_snapshot_reports_load_and_runner (test_orch_registry.TestHealth) ... ok
+test_success_resets_consecutive_failures (test_orch_registry.TestHealth) ... ok
+test_drain_keeps_runner_and_blocks_dispatch (test_orch_registry.TestRegistration) ... ok
+test_register_and_read_back (test_orch_registry.TestRegistration) ... ok
+test_reregister_updates_metadata (test_orch_registry.TestRegistration) ... ok
+test_unregister_removes_runner_and_worker (test_orch_registry.TestRegistration) ... ok
+test_banned_worker_excluded (test_orch_registry.TestSelection) ... ok
+test_capability_matching (test_orch_registry.TestSelection) ... ok
+test_capacity_respected (test_orch_registry.TestSelection) ... ok
+test_fairness_tiebreak_least_recently_assigned (test_orch_registry.TestSelection) ... ok
+test_lowest_load_ratio_wins (test_orch_registry.TestSelection) ... ok
+test_why_no_worker_reasons (test_orch_registry.TestSelection) ... ok
+test_worker_without_runner_not_selectable (test_orch_registry.TestSelection) ... ok
+test_unstorable_result_fails_verification (test_orch_review_fixes.TestAcceptVerifierEndToEnd) ... ok
+test_nan_result_rejected (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_non_serialisable_result_rejected (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_none_result_rejected (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_plain_json_result_accepted (test_orch_review_fixes.TestAcceptVerifierJson) ... ok
+test_heartbeat_file_stays_one_line (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_oversize_result_rejected_by_runner (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_worker_logs_are_capped (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_workerlib_enforces_result_cap (test_orch_review_fixes.TestArtifactBounds) ... ok
+test_bounded_run_leaves_inflight_status_stays_read_only (test_orch_review_fixes.TestCliShutdownAndReadOnlyStatus) ... ok
+test_inprocess_and_process_classification_agree (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_permanent_kind_survives_process_boundary (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_timeout_kind_survives_process_boundary (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+test_unserialisable_result_is_malformed_output_not_crash (test_orch_review_fixes.TestErrorKindProtocol) ... ok
+ok
+test_graceful_remains_the_default (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_invalid_policy_rejected (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_kill_kills_without_failing (test_orch_review_fixes.TestShutdownPolicy) ... ok
+test_leave_detaches_cleanly_and_recovery_follows_lease_policy (test_orch_review_fixes.TestShutdownPolicy)
+ok
+ok
+test_hanging_callable_fails_verification_not_the_loop (test_orch_review_fixes.TestVerificationTimeoutEndToEnd) ... ok
+test_command_verifier_is_killed_inline_and_lingers_not (test_orch_review_fixes.TestVerificationTimeouts) ... ok
+test_hanging_verifier_times_out_then_backpressure (test_orch_review_fixes.TestVerificationTimeouts) ... ok
+test_timed_out_verifier_gets_cancel_event (test_orch_review_fixes.TestVerificationTimeouts) ... ok
+test_backoff_window (test_orch_scheduler.TestEligibility) ... ok
+test_cycle_rejected_at_submit (test_orch_scheduler.TestEligibility) ... ok
+test_deadline_passed (test_orch_scheduler.TestEligibility) ... ok
+test_dependency_blocks_until_completed (test_orch_scheduler.TestEligibility) ... ok
+test_failed_dependency_is_terminal_for_dependents (test_orch_scheduler.TestEligibility) ... ok
+test_missing_dependency (test_orch_scheduler.TestEligibility) ... ok
+test_no_worker (test_orch_scheduler.TestEligibility) ... ok
+test_ready_task (test_orch_scheduler.TestEligibility) ... ok
+test_explain_no_worker (test_orch_scheduler.TestExplain) ... ok
+test_explain_queued_blocked (test_orch_scheduler.TestExplain) ... ok
+test_explain_reports_queue_position (test_orch_scheduler.TestExplain) ... ok
+test_explain_running_and_failed (test_orch_scheduler.TestExplain) ... ok
+test_explain_unknown_task (test_orch_scheduler.TestExplain) ... ok
+test_aging_bonus_is_capped (test_orch_scheduler.TestOrdering) ... ok
+test_aging_prevents_starvation (test_orch_scheduler.TestOrdering) ... ok
+test_fifo_within_same_priority (test_orch_scheduler.TestOrdering) ... ok
+test_priority_order (test_orch_scheduler.TestOrdering) ... ok
+test_banned_worker_not_reused_after_verification_failure (test_orch_scheduler.TestPlanning) ... ok
+test_blocked_head_does_not_stall_the_queue (test_orch_scheduler.TestPlanning) ... ok
+test_capacity_bounds_dispatch (test_orch_scheduler.TestPlanning) ... ok
+test_per_worker_concurrency (test_orch_scheduler.TestPlanning) ... ok
+test_planner_never_selects_incompatible_worker (test_orch_scheduler.TestPlanning) ... ok
+test_concurrent_submissions_are_all_accepted (test_orch_stability.TestLoad) ... ok
+test_dependency_chain_runs_in_order (test_orch_stability.TestLoad) ... ok
+test_forty_tasks_four_workers_no_loss_no_duplicates (test_orch_stability.TestLoad) ... ok
+test_mixed_failures_leave_no_task_behind (test_orch_stability.TestLoad) ... ok
+test_priority_under_contention (test_orch_stability.TestLoad) ... ok
+test_ticks_from_several_threads_stay_consistent (test_orch_stability.TestLoad) ... ok
+test_restart_with_failures_and_dependencies (test_orch_stability.TestRestartChurn) ... ok
+test_restarts_during_execution_lose_nothing (test_orch_stability.TestRestartChurn) ... ok
+test_create_and_update (test_orch_store.TestAssignments) ... ok
+test_live_loads_and_queries (test_orch_store.TestAssignments) ... ok
+test_only_one_live_assignment_per_task (test_orch_store.TestAssignments) ... ok
+test_transition_illegal_refused (test_orch_store.TestAssignments) ... ok
+test_transition_legal_and_audited (test_orch_store.TestAssignments) ... ok
+test_transition_unknown_assignment (test_orch_store.TestAssignments) ... ok
+test_close_is_idempotent_and_blocks_use (test_orch_store.TestConcurrency) ... ok
+test_many_threads_append_events (test_orch_store.TestConcurrency) ... ok
+test_nested_transaction_refused (test_orch_store.TestConcurrency) ... ok
+test_two_stores_same_file (test_orch_store.TestConcurrency) ... ok
+test_coexists_with_taskcore (test_orch_store.TestSchema) ... ok
+test_reopening_is_idempotent (test_orch_store.TestSchema) ... ok
+test_tables_and_triggers_exist (test_orch_store.TestSchema) ... ok
+test_ban_worker_is_idempotent (test_orch_store.TestTaskMeta) ... ok
+test_put_get_update (test_orch_store.TestTaskMeta) ... ok
+test_put_is_insert_or_ignore (test_orch_store.TestTaskMeta) ... ok
+test_unknown_field_rejected (test_orch_store.TestTaskMeta) ... ok
+test_events_append_only_and_ordered (test_orch_store.TestVerificationAndAudit) ... ok
+test_meta (test_orch_store.TestVerificationAndAudit) ... ok
+test_verification_recorded_and_append_only (test_orch_store.TestVerificationAndAudit) ... ok
+test_mark_other_instance_workers_offline (test_orch_store.TestWorkers) ... ok
+test_put_list_update (test_orch_store.TestWorkers) ... ok
+test_removed_workers_hidden_by_default (test_orch_store.TestWorkers) ... ok
+test_multi_node_cycle_detection_remains_intact (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_multiple_missing_dependencies_are_all_reported (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_nonexistent_dependency_is_rejected_immediately (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_only_the_missing_ones_are_reported (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_rejection_is_atomic (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_self_dependency_is_still_a_cycle (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_valid_dependencies_remain_accepted (test_p2_ownership_and_deps.TestMissingDependencies) ... ok
+test_close_releases_ownership_for_immediate_takeover (test_p2_ownership_and_deps.TestOwnershipGuard) ... ok
+test_expired_lease_allows_takeover_and_fences_out_the_old_owner (test_p2_ownership_and_deps.TestOwnershipGuard) ... ok
+test_mutations_acquire_ownership_lazily_but_only_when_free (test_p2_ownership_and_deps.TestOwnershipGuard) ... ok
+test_ownership_transitions_are_audited (test_p2_ownership_and_deps.TestOwnershipGuard) ... ok
+test_readonly_open_cannot_mutate (test_p2_ownership_and_deps.TestOwnershipGuard) ... ok
+test_second_orchestrator_cannot_start_with_recovery (test_p2_ownership_and_deps.TestOwnershipGuard) ... ok
+test_clean_close_releases_without_ttl_wait (test_p2_ownership_hardening.TestCloseOrdering) ... ok
+test_takeover_impossible_mid_close_immediate_after (test_p2_ownership_hardening.TestCloseOrdering) ... ok
+test_same_instance_id_cannot_take_a_live_lease (test_p2_ownership_hardening.TestDuplicateInstanceId) ... ok
+test_ownership_renewed_during_long_verification (test_p2_ownership_hardening.TestRenewalDuringLongOperations) ... ok
+test_no_writes_after_ownership_loss (test_p2_ownership_hardening.TestWriteFencing) ... ok
+test_write_fence_closes_the_check_then_write_race (test_p2_ownership_hardening.TestWriteFencing)
+A writer thread hammering the store must not land a single write ... ok
+test_deferred_recovery_is_renewed_while_it_runs (test_p2_recovery_terminate_hardening.TestRecoveryUnderOwnershipKeeper) ... ok
+test_recovery_lost_mid_flight_is_not_marked_done (test_p2_recovery_terminate_hardening.TestRecoveryUnderOwnershipKeeper) ... ok
+test_deadline_termination_without_a_live_assignment_is_unchanged (test_p2_recovery_terminate_hardening.TestTerminateQueuedDuplicateAssignment) ... ok
+test_leftover_reservation_clears_and_the_deadline_still_terminates (test_p2_recovery_terminate_hardening.TestTerminateQueuedDuplicateAssignment) ... ok
+test_no_claim_when_a_live_assignment_exists (test_p2_recovery_terminate_hardening.TestTerminateQueuedDuplicateAssignment) ... ok
+test_no_extra_assignment_and_state_stays_consistent (test_p2_recovery_terminate_hardening.TestTerminateQueuedDuplicateAssignment) ... ok
+test_reservation_that_cannot_claim_leaves_nothing_live (test_p2_recovery_terminate_hardening.TestTerminateQueuedDuplicateAssignment) ... ok
+
+----------------------------------------------------------------------
+Ran 309 tests in 35.492s
+
+OK
+
+== check_invariants() scenarios (verify_scenarios.py) ==
+S1 long verification inside tick (renewal)                 check_invariants() = [] status=completed
+S2 deferred recovery after start(recover=False)            check_invariants() = [] adopted=1
+S3 ownership lost during deferred recovery                 check_invariants() = [] raised=OwnershipError recovered_flag=False adopted=0
+S4 terminate blocked by a live assignment                  check_invariants() = [] status=queued attempts=0 failed_report=0 live=1
+S5 deadline termination, no live assignment                check_invariants() = [] status=failed attempts=1 failed_report=1
+S6 takeover after lease expiry                             check_invariants() = [] old_owner_write_refused=OwnershipError
+
+ALL SCENARIOS CLEAN: True
+
+== P1 suite (unchanged taskcore, run from the P1 v3 archive) ==
+test_core 23 OK / test_final_audit 5 OK / test_hardening 54 OK = 82 OK (Ran 82 tests in 9.525s, OK)

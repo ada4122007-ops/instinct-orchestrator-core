@@ -1,0 +1,18 @@
+issue #2: pipeline completed in 63.5s, 6 model calls
+issue #2: verified answer posted, closed
+rc=0 63.5s state=closed comments=1
+<!-- orchestrator-result:v1 issue=2 status=completed -->
+**Answer** (verified, mode: pipeline)
+
+17*23=391, 29*19=551, and their sum is 942.
+
+---
+**Mode: pipeline** (planner, steps, reviewer)
+- planner: completed, verifier `role:planner` passed
+- step 1 `s1` (Calculate 17 multiplied by 23, which equals 391.): completed, verifier `role:worker` passed
+- step 2 `s2` (Calculate 29 multiplied by 19, which equals 551.): completed, verifier `role:worker` passed
+- step 3 `s3` (Calculate the sum of 391 and 551, which is 942.): completed, verifier `role:worker` passed
+- step 4 `s4` (Format the result as a string showing 17*23=391, 29*19=551, and their sum 942.): completed, verifier `role:worker` passed
+- review 1: **accept**
+models used: `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite` · model calls 6 · 63.5s
+fallbacks: planner: `gemini-2.5-flash` skipped (permanent); step-3: `gemini-3.1-flash-lite` skipped (timeout); review-1: `gemini-3.1-flash-lite` skipped (timeout)
