@@ -34,3 +34,6 @@ A result is `completed` only when a verifier accepted it. A refused submission r
 4xx with the reason and is kept in `inbox/rejected/`. A quota refusal is its own failure
 class and waits for the quota window instead of burning attempts. A worker that cannot
 prove it is who it says it is does not get a payload.
+
+## Translation accuracy QA (gate check)
+A task file can carry a `translation_qa` object (Arabic source SRT, who made the translation, a back-translation from a different provider, optional model review). The worker's answer must be the translated SRT. The check runs glossary, Quran/hadith, back-translation, structure and translation-memory layers (`translation_qa/`, see `translation_qa/PROCEDURE.md`) and passes only with no blocker and no review item. Anything it cannot run fails. A pass is not publication approval. Scripture corpora: run `python3 translation_qa/mtqa.py build-data` once per machine.

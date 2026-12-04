@@ -1,0 +1,1079 @@
+{
+ "version": "1.1",
+ "status": "Conventions in `conventions` were decided by Abdallah: the greeting, names, honorific and gloss rules via Main's relay of his voice notes (55045856 and the gloss answer); the scripture rule and the greeting reply form were left to Main's judgment by Abdallah and relayed on 2026-12-03 8:01 PM. The QA agent did not hear the originals; Main holds them. `open_points` are NOT decided.",
+ "how_it_works": "ar = regex patterns run on NORMALIZED Arabic (no diacritics, alef variants -> ا, ى -> ي, ة -> ه, ؤ -> و, ئ -> ي). If a pattern matches a segment, the English of the same segment must contain `en` (exact spelling and case) or match `en_regex`. `forbidden` regexes are checked in the English: a hit has the stated severity when the Arabic term is present, else 'review'. `requires_context` = only checked when the named entry also matched the segment.",
+ "entries": [
+  {
+   "id": "allah",
+   "ar": [
+    "(?<![ء-ي])[وفبتك]?ا?لله(?![ء-ي])"
+   ],
+   "en": "Allah",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bGod\\b",
+     "severity": "blocker",
+     "why": "Allah must stay 'Allah', never 'God'",
+     "always": true
+    },
+    {
+     "re": "\\bAllāh\\b|\\bAlah\\b|\\bAlla\\b|\\bAllha\\b",
+     "severity": "blocker",
+     "why": "misspelling of Allah",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "allahumma",
+   "ar": [
+    "(?<![ء-ي])و?اللهم(?![ء-ي])"
+   ],
+   "en": "O Allah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bO God\\b|\\bOh God\\b|\\bOh Allah\\b",
+     "severity": "blocker",
+     "why": "fixed form is 'O Allah'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "rasulallah",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?رسول الله(?![ء-ي])"
+   ],
+   "en": "Messenger of Allah",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "Messenger of God|Apostle of (God|Allah)|Prophet of (God|Allah)",
+     "severity": "blocker",
+     "why": "fixed form is 'Messenger of Allah'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "muhammad",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?محمدا?(?![ء-ي])"
+   ],
+   "en": "Muhammad",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bMoh?a?m+[ae]d\\b|\\bMohamad\\b|\\bMahomet\\b|\\bMuhammed\\b|\\bMuhamad\\b",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Muhammad'"
+    }
+   ]
+  },
+  {
+   "id": "muhammad_salawat",
+   "ar": [
+    "محمدا?\\s+صلي الله عليه (و\\S+ )?وسلم",
+    "محمدا?\\s*ﷺ"
+   ],
+   "en_regex": "Muhammad\\s*ﷺ",
+   "missing_severity": "blocker",
+   "forbidden": [],
+   "note": "Prophet Muhammad ﷺ must be written 'Muhammad ﷺ'"
+  },
+  {
+   "id": "salawat",
+   "ar": [
+    "صلي الله عليه (و\\S+ )?وسلم",
+    "ﷺ",
+    "عليه الصلاه والسلام"
+   ],
+   "en": "ﷺ",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bP\\.?B\\.?U\\.?H\\.?\\b|\\(pbuh\\)|\\bS\\.?A\\.?W\\.?S?\\.?\\b|sallallahu|sallallaahu|peace and blessings|blessings and peace|[Mm]ay (Allah|God) (bless|send)|[Gg]rant him peace|[Ss]alla ?[Aa]llah|[Ss]allallah",
+     "severity": "blocker",
+     "why": "after the Prophet only the symbol ﷺ is allowed (no PBUH, no transliteration, no 'may Allah bless him')"
+    }
+   ]
+  },
+  {
+   "id": "alayhi_salam",
+   "ar": [
+    "(?<![ء-ي])عليه السلام(?![ء-ي])",
+    "(?<![ء-ي])عليهم السلام(?![ء-ي])",
+    "(?<![ء-ي])عليها السلام(?![ء-ي])"
+   ],
+   "en_regex": "[Pp]eace be upon (him|them|her)",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\(AS\\)|\\(a\\.s\\.\\)|\\bA\\.S\\.",
+     "severity": "review",
+     "why": "fixed form is 'peace be upon him/them/her'"
+    }
+   ]
+  },
+  {
+   "id": "radi_allahu_anhu",
+   "ar": [
+    "(?<![ء-ي])رضي الله عن(ه|ها|هم|هما)(?![ء-ي])"
+   ],
+   "en_regex": "[Mm]ay Allah be pleased with (him|her|them|both of them)",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\(RA\\)|\\(r\\.a\\.\\)|\\(R\\.A\\.\\)",
+     "severity": "review",
+     "why": "fixed form is 'may Allah be pleased with him/her/them'"
+    }
+   ]
+  },
+  {
+   "id": "quran",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال|لل)?قران(?![ء-ي])"
+   ],
+   "en": "Quran",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bKoran\\b|Qur'an|Qur’an|Qur’aan|\\bKuran\\b|\\bCoran\\b",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Quran'"
+    }
+   ]
+  },
+  {
+   "id": "hadith",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال|لل)?حديث(?![ء-ي])",
+    "(?<![ء-ي])(ال|وال)?احاديث(?![ء-ي])"
+   ],
+   "en_regex": "\\b[Hh]adiths?\\b",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "[Hh]adeeth|[Hh]adis\\b|[Aa]hadith|[Hh]adees",
+     "severity": "blocker",
+     "why": "fixed spelling is 'hadith' (plural 'hadiths')"
+    }
+   ],
+   "note": "حديث also means 'talk', so a missing term is only review."
+  },
+  {
+   "id": "shahada_phrase",
+   "ar": [
+    "لا اله الا الله"
+   ],
+   "en_regex": "[Tt]here is no deity but Allah|no deity but Allah",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "no god\\b|no God\\b|nothing worthy of worship|no other god|no deity except|no deity other than",
+     "severity": "blocker",
+     "why": "fixed shahada wording is 'There is no deity but Allah'"
+    }
+   ]
+  },
+  {
+   "id": "shahada",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال)?شهاد(ه|تين|تان)(?![ء-ي])"
+   ],
+   "en_regex": "\\b[Ss]hahada\\b",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "[Ss]hahadah|[Ss]hehada|[Ss]hahadat",
+     "severity": "blocker",
+     "why": "fixed spelling is 'shahada'"
+    }
+   ]
+  },
+  {
+   "id": "tawhid",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال|لل)?توحيد(?![ء-ي])"
+   ],
+   "en": "tawhid",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "[Tt]awheed|[Tt]auhid|Tawhid|[Tt]awheid",
+     "severity": "blocker",
+     "why": "fixed spelling is 'tawhid' (lower case)"
+    }
+   ]
+  },
+  {
+   "id": "islam",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال|لل)?اسلام(?![ء-ي])"
+   ],
+   "en": "Islam",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bIslaam\\b|\\bEslam\\b",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Islam'"
+    }
+   ]
+  },
+  {
+   "id": "muslim",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال|لل)?(مسلم|مسلمين|مسلمون|مسلمه|مسلمات)(?![ء-ي])"
+   ],
+   "en_regex": "\\bMuslims?\\b",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bMoslems?\\b|\\bMuselmans?\\b",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Muslim(s)'"
+    }
+   ]
+  },
+  {
+   "id": "shaytan",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال)?شيطان(?![ء-ي])"
+   ],
+   "en": "Shaytan",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bSatan\\b|\\bShaitan\\b|\\bShaytaan\\b|\\bthe devil\\b",
+     "severity": "blocker",
+     "why": "fixed form is 'Shaytan'"
+    }
+   ]
+  },
+  {
+   "id": "iblis",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال)?ابليس(?![ء-ي])"
+   ],
+   "en": "Iblis",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bEblis\\b",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Iblis'"
+    }
+   ]
+  },
+  {
+   "id": "ramadan",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال)?رمضان(?![ء-ي])"
+   ],
+   "en": "Ramadan",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "Ramadhan|Ramzan|Ramazan|Ramdan",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Ramadan'"
+    }
+   ]
+  },
+  {
+   "id": "kaaba",
+   "ar": [
+    "(?<![ء-ي])(ال|وال|بال)?كعبه(?![ء-ي])"
+   ],
+   "en": "Kaaba",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "Ka'ba|Ka’ba|Kabah|Ka'aba",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Kaaba'"
+    }
+   ]
+  },
+  {
+   "id": "makkah",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?مكه(?![ء-ي])"
+   ],
+   "en": "Makkah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "\\bMecca\\b|\\bMakka\\b|\\bMekka\\b",
+     "severity": "blocker",
+     "why": "fixed spelling is 'Makkah'"
+    }
+   ]
+  },
+  {
+   "id": "allahu_akbar",
+   "ar": [
+    "الله اكبر"
+   ],
+   "en": "Allahu Akbar",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "(God|Allah) is (the )?(greatest|great)",
+     "severity": "blocker",
+     "why": "fixed form is 'Allahu Akbar'"
+    }
+   ]
+  },
+  {
+   "id": "inshaallah",
+   "ar": [
+    "ان شاء الله"
+   ],
+   "en": "InshaAllah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "God willing|If Allah wills|if God wills|Insha'?[Aa]llah|In sha Allah|Inshallah",
+     "severity": "blocker",
+     "why": "fixed form is 'InshaAllah'"
+    }
+   ]
+  },
+  {
+   "id": "astaghfirullah",
+   "ar": [
+    "استغفر الله"
+   ],
+   "en": "Astaghfirullah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "I seek forgiveness from (God|Allah)|I ask (God|Allah) for forgiveness",
+     "severity": "review",
+     "why": "fixed form is 'Astaghfirullah'"
+    }
+   ]
+  },
+  {
+   "id": "subhanallah",
+   "ar": [
+    "(?<![ء-ي])سبحان الله(?![ء-ي])"
+   ],
+   "en": "SubhanAllah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "Glory be to (God|Allah)|Subhan'?[Aa]llah|Subhanallah",
+     "severity": "review",
+     "why": "fixed form is 'SubhanAllah'"
+    }
+   ]
+  },
+  {
+   "id": "alhamdulillah",
+   "ar": [
+    "(?<![ء-ي])الحمد لله(?![ء-ي])"
+   ],
+   "en": "Alhamdulillah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "Praise be to (God|Allah)|Thank God|Thanks be to (God|Allah)|Al-?hamdu ?lillah|Alhamdolillah",
+     "severity": "review",
+     "why": "fixed form is 'Alhamdulillah'"
+    }
+   ]
+  },
+  {
+   "id": "mashaallah",
+   "ar": [
+    "ما شاء الله"
+   ],
+   "en": "MashaAllah",
+   "missing_severity": "review",
+   "forbidden": [
+    {
+     "re": "Masha'?[Aa]llah|What (God|Allah) (has )?willed",
+     "severity": "review",
+     "why": "fixed form is 'MashaAllah'"
+    }
+   ]
+  },
+  {
+   "id": "p_ibrahim",
+   "ar": [
+    "(?<![ء-ي])(ال|[وفبلك])?ابراهيم(?![ء-ي])"
+   ],
+   "en": "Ibrahim",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bAbraham\\b|\\bIbraheem\\b|\\bEbrahim\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Ibrahim'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_musa",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?موسي(?![ء-ي])"
+   ],
+   "en": "Musa",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bMoses\\b|\\bMoosa\\b|\\bMousa\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Musa'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_isa",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?عيسي(?![ء-ي])"
+   ],
+   "en": "Isa",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bEesa\\b|\\bEsa\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Isa'",
+     "always": true
+    },
+    {
+     "re": "\\bJesus\\b|\\bChrist\\b",
+     "severity": "blocker",
+     "why": "never 'Jesus': prophet name is 'Isa'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_nuh",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?نوح(?![ء-ي])"
+   ],
+   "en": "Nuh",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bNoah\\b|\\bNooh\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Nuh'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_yusuf",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?يوسف(?![ء-ي])"
+   ],
+   "en": "Yusuf",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bJoseph\\b|\\bYousef\\b|\\bYoussef\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Yusuf'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_yunus",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?يونس(?![ء-ي])"
+   ],
+   "en": "Yunus",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bJonah\\b|\\bYounus\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Yunus'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_dawud",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?داود(?![ء-ي])"
+   ],
+   "en": "Dawud",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bDavid\\b|\\bDaoud\\b|\\bDaud\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Dawud'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_sulayman",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?سليمان(?![ء-ي])"
+   ],
+   "en": "Sulayman",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bSolomon\\b|\\bSuleiman\\b|\\bSulaiman\\b|\\bSuleyman\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Sulayman'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_adam",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?ادم(?![ء-ي])"
+   ],
+   "en": "Adam",
+   "missing_severity": "review",
+   "forbidden": []
+  },
+  {
+   "id": "p_idris",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?ادريس(?![ء-ي])"
+   ],
+   "en": "Idris",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bEnoch\\b|\\bIdrees\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Idris'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_lut",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?لوط(?![ء-ي])"
+   ],
+   "en": "Lut",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bLot\\b|\\bLoot\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Lut'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_ismail",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?اسماعيل(?![ء-ي])"
+   ],
+   "en": "Ismail",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bIshmael\\b|\\bIsmael\\b|\\bIsmaeel\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Ismail'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_ishaq",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?اسحاق(?![ء-ي])"
+   ],
+   "en": "Ishaq",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bIsaac\\b|\\bIshaaq\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Ishaq'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_yaqub",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?يعقوب(?![ء-ي])"
+   ],
+   "en": "Yaqub",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bJacob\\b|\\bYaqoub\\b|\\bYacoub\\b|\\bYakub\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Yaqub'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_ayyub",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?ايوب(?![ء-ي])"
+   ],
+   "en": "Ayyub",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bJob\\b|\\bAyub\\b|\\bAyoub\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Ayyub'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_harun",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?هارون(?![ء-ي])"
+   ],
+   "en": "Harun",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bAaron\\b|\\bHaroun\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Harun'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_zakariya",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?زكريا(?![ء-ي])"
+   ],
+   "en": "Zakariya",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bZechariah\\b|\\bZachariah\\b|\\bZakaria\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Zakariya'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_yahya",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?يحيي(?![ء-ي])"
+   ],
+   "en": "Yahya",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bJohn the Baptist\\b|\\bYahia\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Yahya'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_shuayb",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?شعيب(?![ء-ي])"
+   ],
+   "en": "Shuayb",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bJethro\\b|\\bShoaib\\b|\\bShuaib\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Shuayb'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_ilyas",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?الياس(?![ء-ي])"
+   ],
+   "en": "Ilyas",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bElijah\\b|\\bElias\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Ilyas'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "p_alyasa",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?اليسع(?![ء-ي])"
+   ],
+   "en": "Alyasa",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bElisha\\b",
+     "severity": "blocker",
+     "why": "prophet name is 'Alyasa'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "maryam",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?مريم(?![ء-ي])"
+   ],
+   "en": "Maryam",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bMary\\b|\\bMariam\\b",
+     "severity": "blocker",
+     "why": "name is 'Maryam'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "jibril",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?جبريل(?![ء-ي])"
+   ],
+   "en": "Jibril",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bGabriel\\b|\\bJibreel\\b|\\bJabril\\b",
+     "severity": "blocker",
+     "why": "angel name is 'Jibril'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "mikail",
+   "ar": [
+    "(?<![ء-ي])[وفبلك]?ميكائيل",
+    "(?<![ء-ي])[وفبلك]?ميكاييل"
+   ],
+   "en": "Mikail",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "\\bMichael\\b|\\bMikael\\b|\\bMikaeel\\b",
+     "severity": "blocker",
+     "why": "angel name is 'Mikail'",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "greeting_full",
+   "ar": [
+    "(?<![ء-ي])السلام عليكم ورحمه الله وبركاته"
+   ],
+   "en": "Assalamu alaikum wa rahmatullahi wa barakatuh",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "Assalamu Alaikum|Assalamu alaykum|Assalamualaikum|Assalam alaikum|Assalamu Alaykum|As-salamu alaykum|As-Salaam|Salam alaikum|[Pp]eace be upon you|[Pp]eace be with you|[Pp]eace and the mercy|[Pp]eace to you",
+     "severity": "blocker",
+     "why": "greeting stays in Arabic form",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "greeting_reply_full",
+   "ar": [
+    "وعليكم السلام ورحمه الله وبركاته"
+   ],
+   "en": "Wa alaikum assalam wa rahmatullahi wa barakatuh",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "Wa Alaikum Assalam|Wa alaykum|Waalaikum|Wa alaikum salam|Wa Alaykum|[Pp]eace be upon you too|[Aa]nd upon you|[Aa]nd peace be upon you",
+     "severity": "blocker",
+     "why": "reply stays in Arabic form",
+     "always": true
+    }
+   ]
+  },
+  {
+   "id": "greeting_short",
+   "ar": [
+    "(?<![ء-ي])السلام عليكم(?! ورحمه)"
+   ],
+   "en": "Assalamu alaikum",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "Assalamu Alaikum|Assalamu alaykum|Assalamualaikum|Assalam alaikum|Assalamu Alaykum|As-salamu alaykum|As-Salaam|Salam alaikum|[Pp]eace be upon you|[Pp]eace be with you|[Pp]eace and the mercy|[Pp]eace to you",
+     "severity": "blocker",
+     "why": "greeting stays in Arabic form",
+     "always": true
+    }
+   ],
+   "note": "short form derived from the approved full greeting; confirm (open_points)"
+  },
+  {
+   "id": "greeting_reply_short",
+   "ar": [
+    "وعليكم السلام(?! ورحمه)"
+   ],
+   "en": "Wa alaikum assalam",
+   "missing_severity": "blocker",
+   "forbidden": [
+    {
+     "re": "Wa Alaikum Assalam|Wa alaykum|Waalaikum|Wa alaikum salam|Wa Alaykum|[Pp]eace be upon you too|[Aa]nd upon you|[Aa]nd peace be upon you",
+     "severity": "blocker",
+     "why": "reply stays in Arabic form",
+     "always": true
+    }
+   ],
+   "note": "short form derived; confirm (open_points)"
+  }
+ ],
+ "names_of_allah": {
+  "note": "Only checked when the same segment also contains Allah. Rules: the exact transliteration must appear (translating the name = blocker). First mention in the video: 'Translit (Meaning)' with the fixed meaning below; later mentions: transliteration alone. Missing first gloss, wrong bracket content and repeated gloss = review. Skipped inside verified Quran/hadith quotations.",
+  "severity": "blocker",
+  "names": [
+   [
+    "الرحمن",
+    "Ar-Rahman",
+    "The Most Merciful"
+   ],
+   [
+    "الرحيم",
+    "Ar-Raheem",
+    "The Especially Merciful"
+   ],
+   [
+    "الملك",
+    "Al-Malik",
+    "The King"
+   ],
+   [
+    "القدوس",
+    "Al-Quddus",
+    "The Most Holy"
+   ],
+   [
+    "العزيز",
+    "Al-Aziz",
+    "The Almighty"
+   ],
+   [
+    "الجبار",
+    "Al-Jabbar",
+    "The Compeller"
+   ],
+   [
+    "الخالق",
+    "Al-Khaliq",
+    "The Creator"
+   ],
+   [
+    "الغفار",
+    "Al-Ghaffar",
+    "The Ever-Forgiving"
+   ],
+   [
+    "الغفور",
+    "Al-Ghafur",
+    "The Most Forgiving"
+   ],
+   [
+    "القهار",
+    "Al-Qahhar",
+    "The Subduer"
+   ],
+   [
+    "الوهاب",
+    "Al-Wahhab",
+    "The Bestower"
+   ],
+   [
+    "الرزاق",
+    "Ar-Razzaq",
+    "The Provider"
+   ],
+   [
+    "الفتاح",
+    "Al-Fattah",
+    "The Opener"
+   ],
+   [
+    "العليم",
+    "Al-Alim",
+    "The All-Knowing"
+   ],
+   [
+    "السميع",
+    "As-Sami",
+    "The All-Hearing"
+   ],
+   [
+    "البصير",
+    "Al-Basir",
+    "The All-Seeing"
+   ],
+   [
+    "الحكيم",
+    "Al-Hakim",
+    "The All-Wise"
+   ],
+   [
+    "اللطيف",
+    "Al-Latif",
+    "The Subtle"
+   ],
+   [
+    "الخبير",
+    "Al-Khabir",
+    "The All-Aware"
+   ],
+   [
+    "الحليم",
+    "Al-Halim",
+    "The Forbearing"
+   ],
+   [
+    "الشكور",
+    "Ash-Shakur",
+    "The Most Appreciative"
+   ],
+   [
+    "العلي",
+    "Al-Ali",
+    "The Most High"
+   ],
+   [
+    "الكبير",
+    "Al-Kabir",
+    "The Great"
+   ],
+   [
+    "الحفيظ",
+    "Al-Hafiz",
+    "The Guardian"
+   ],
+   [
+    "الرقيب",
+    "Ar-Raqib",
+    "The Watchful"
+   ],
+   [
+    "المجيب",
+    "Al-Mujib",
+    "The Responsive"
+   ],
+   [
+    "الواسع",
+    "Al-Wasi",
+    "The Vast"
+   ],
+   [
+    "الودود",
+    "Al-Wadud",
+    "The Most Loving"
+   ],
+   [
+    "المجيد",
+    "Al-Majid",
+    "The Glorious"
+   ],
+   [
+    "القيوم",
+    "Al-Qayyum",
+    "The Self-Sustaining"
+   ],
+   [
+    "الاحد",
+    "Al-Ahad",
+    "The One"
+   ],
+   [
+    "الصمد",
+    "As-Samad",
+    "The Eternal Refuge"
+   ],
+   [
+    "القادر",
+    "Al-Qadir",
+    "The All-Powerful"
+   ],
+   [
+    "الاول",
+    "Al-Awwal",
+    "The First"
+   ],
+   [
+    "الاخر",
+    "Al-Akhir",
+    "The Last"
+   ],
+   [
+    "التواب",
+    "At-Tawwab",
+    "The Acceptor of Repentance"
+   ],
+   [
+    "العفو",
+    "Al-Afuw",
+    "The Pardoner"
+   ],
+   [
+    "الغني",
+    "Al-Ghani",
+    "The Self-Sufficient"
+   ],
+   [
+    "الحميد",
+    "Al-Hamid",
+    "The Praiseworthy"
+   ],
+   [
+    "العظيم",
+    "Al-Azim",
+    "The Magnificent"
+   ]
+  ],
+  "gloss_severity": "review"
+ },
+ "conventions": [
+  "Allah stays 'Allah' everywhere; never 'God'.",
+  "The Prophet is followed by the symbol ﷺ only; no PBUH, no transliteration of the honorific, no 'may Allah bless him'.",
+  "Prophets are transliterated (Ibrahim, Musa, Isa, Nuh, Adam, Yusuf...); never Abraham, Moses, Jesus.",
+  "Names of Allah are transliterated as they are (Ar-Rahman, Ar-Raheem, Al-Malik, Al-Quddus...), never translated.",
+  "First mention gloss: the first time a name of Allah appears in a video it is written transliterated followed by its fixed meaning in brackets, e.g. 'Ar-Rahman (The Most Merciful)'. Every later mention in the same video is the transliterated name alone. A missing first gloss and a repeated gloss are REVIEW items. Only names of Allah have a fixed meaning on file; no other term gets a gloss (do not invent).",
+  "The Islamic greeting stays Arabic: 'Assalamu alaikum wa rahmatullahi wa barakatuh'; the reply is 'Wa alaikum assalam wa rahmatullahi wa barakatuh'. Never 'Peace be upon you'.",
+  "Scripture is quoted verbatim from a published English translation: Quran = Saheeh International (renders the divine name as 'Allah', covers all 6236 verses; 'God' occurs in only 18 verses, in the generic or biblical sense), hadith = sunnah.com English text of Bukhari and Muslim. Inside a verified quotation 'God', Abraham, Moses, Jesus are quoted wording and are marked as such, not errors. Scripture is never rewritten to match the glossary. Outside quotations the glossary is absolute."
+ ],
+ "open_points": [
+  "Short greeting forms ('Assalamu alaikum', 'Wa alaikum assalam') are derived from the approved full forms; confirm.",
+  "The transliteration spellings and the bracket meanings of the names of Allah, except Ar-Rahman (The Most Merciful), Ar-Raheem, Al-Malik, Al-Quddus, are Instinct's choices; confirm.",
+  "Honorifics for other prophets ('peace be upon him') and companions ('may Allah be pleased with him'), and the shahada wording 'There is no deity but Allah': not decided, defaults kept."
+ ]
+}

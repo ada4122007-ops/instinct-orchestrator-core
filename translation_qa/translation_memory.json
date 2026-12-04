@@ -1,0 +1,3 @@
+{"schema": "entries[]: {ar, en, approved_by, date, note}. An entry applies only when approved_by is filled. Identical Arabic with different English = BLOCKER; near-identical (>=0.90) = review. Add entries only after Abdallah approves the wording (e.g. a recurring phrase or title).",
+ "version": "0.1", "entries": []}
+

@@ -1,0 +1,3 @@
+{"schema": "entries[]: {ar, en, approved_by, date, source}. The human reference set: 30-50 Arabic segments with a human-approved English translation (approved once by Abdallah or a qualified reviewer). A segment with identical Arabic whose English differs (chrF < 0.60) is flagged review. Entries without approved_by are ignored. STATUS: EMPTY. Needs Abdallah-approved entries; Instinct must not invent them.",
+ "version": "0.1", "entries": []}
+

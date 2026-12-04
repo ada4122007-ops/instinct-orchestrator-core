@@ -39,7 +39,7 @@ WEAK_VERIFIERS = frozenset({"accept", "schema"})
 MAX_GATE_FAILURES = 2
 
 CHECK_FIELDS = ("word_count", "required_sections", "forbidden_phrases", "expected_answer",
-                "python_function", "must_contain")
+                "python_function", "must_contain", "translation_qa")
 
 
 # ---------------------------------------------------------------- answer matching
@@ -105,6 +105,9 @@ def parse_checks(doc):
             checks[key] = [x.strip() for x in v]
     if "expected_answer" in doc:
         checks["expected_answer"] = doc["expected_answer"]
+    if "translation_qa" in doc:
+        from . import translation_qa as _tqa
+        checks["translation_qa"] = _tqa.parse_spec(doc["translation_qa"])
     if "python_function" in doc:
         pf = doc["python_function"]
         if isinstance(pf, str):
@@ -216,6 +219,12 @@ def run_checks(checks, result):
                       else "answer %r != expected %r" % (got, checks["expected_answer"])))
     if "python_function" in checks:
         out.append(_python_function_check(text, checks["python_function"]))
+    if "translation_qa" in checks:
+        from . import translation_qa as _tqa
+        res = _tqa.run(checks["translation_qa"], text)
+        entry = _c("translation_qa", res["passed"], res["detail"])
+        entry["report"] = res["report"]
+        out.append(entry)
     return out
 
 
