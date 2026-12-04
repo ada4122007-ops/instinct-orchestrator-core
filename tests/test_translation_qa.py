@@ -65,11 +65,52 @@ class TQA(unittest.TestCase):
         self.assertIn("NOT PUBLISHABLE", r["verdict"])
 
     def test_missing_back_translation_never_passes(self):
-        d = self.spec()
+        d = self.spec(auto_back_translate=False)
         d.pop("back_translation")
         r = tqa.run(d, srt(EN))
         self.assertFalse(r["passed"])
         self.assertIn("did not run", r["report"])
+
+    def test_automatic_back_translation_uses_a_different_provider_and_passes(self):
+        calls = []
+        def fake(prov, text, lang):
+            calls.append((prov, lang))
+            return dict(zip(EN, AR))[text]
+        tqa.BACK_TRANSLATOR = fake
+        try:
+            d = self.spec()
+            d.pop("back_translation")
+            r = tqa.run(d, srt(EN))
+        finally:
+            tqa.BACK_TRANSLATOR = None
+        self.assertTrue(r["passed"], r["detail"])
+        self.assertEqual({c[0] for c in calls}, {"mymemory"})
+        self.assertEqual(len(calls), 3)
+
+    def test_automatic_back_translation_failure_or_quota_fails_closed(self):
+        d = self.spec()
+        d.pop("back_translation")
+        for fake in (lambda p, t, l: (_ for _ in ()).throw(RuntimeError("network down")),
+                     lambda p, t, l: "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS",
+                     lambda p, t, l: ""):
+            tqa.BACK_TRANSLATOR = fake
+            try:
+                r = tqa.run(d, srt(EN))
+            finally:
+                tqa.BACK_TRANSLATOR = None
+            self.assertFalse(r["passed"])
+            self.assertIn("could not run", r["detail"])
+
+    def test_automatic_back_translation_switches_provider_when_forward_is_mymemory(self):
+        seen = []
+        tqa.BACK_TRANSLATOR = lambda p, t, l: seen.append(p) or "x"
+        try:
+            d = self.spec(forward_provider="mymemory")
+            d.pop("back_translation")
+            tqa.run(d, srt(EN))
+        finally:
+            tqa.BACK_TRANSLATOR = None
+        self.assertEqual(set(seen), {"google-gtx"})
 
     def test_back_translation_from_same_provider_is_rejected(self):
         r = tqa.run(self.spec(back_translation=bt("google-gtx")), srt(EN))

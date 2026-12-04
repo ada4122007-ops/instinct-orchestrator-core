@@ -6,20 +6,30 @@ file asks for it with a ``translation_qa`` object::
     {"source_srt": "<Arabic SRT/VTT text>",
      "forward_provider": "google-gtx",            # who produced the translation
      "back_translation": {"provider": "...", "segments": [{"n": 1, "ar": "..."}]},
-     "model_review": [{"seg": 3, "verdict": "review", "note": "..."}]}   # optional
+     "model_review": [{"seg": 3, "verdict": "review", "note": "..."}],   # optional
+     "target_lang": "en",                          # optional, used by the automatic back-translation
+     "auto_back_translate": true}                  # optional, default true
+
+When ``back_translation`` is not supplied, the check makes one itself: it translates the answer
+back to Arabic with a provider that is NOT the forward provider (google-gtx <-> mymemory). If
+that cannot be done (network down, quota, provider error) the task fails. Supplying your own
+back_translation still works and wins. Set ``auto_back_translate`` to false to require a
+supplied one.
 
 The worker's answer must be the translated SRT/VTT text. The check passes only when the
 report has NO blocker and NO review item. Anything else fails with the counts and the first
 problems, and the full report is kept in the result detail. A pass is "automatic checks
 passed", never publication approval: nothing is published without the report AND Abdallah's
 yes (translation_qa/PROCEDURE.md). Every failure to run (scripture corpora not built, bad
-input, missing back-translation) is a fail, never a pass. Standard library only; no network.
+input, missing or failed back-translation) is a fail, never a pass. Standard library only. The
+network is used only for the automatic back-translation.
 """
 import copy
 import os
 import re
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 QA_DIR = os.path.join(os.path.dirname(HERE), "translation_qa")
@@ -29,6 +39,8 @@ _mtqa = None
 _scripture = None
 # Tests (or a service with the corpora elsewhere) can replace this loader.
 SCRIPTURE_LOADER = None
+# Tests replace this; signature (provider_name, text, target_lang) -> Arabic text.
+BACK_TRANSLATOR = None
 
 
 def _load_mtqa():
@@ -45,7 +57,7 @@ def parse_spec(spec):
     """Validate the ``translation_qa`` object. Raises ValueError. Returns a clean copy."""
     if not isinstance(spec, dict):
         raise ValueError("translation_qa must be an object")
-    extra = set(spec) - {"source_srt", "forward_provider", "back_translation", "model_review", "title"}
+    extra = set(spec) - {"source_srt", "forward_provider", "back_translation", "model_review", "title", "target_lang", "auto_back_translate"}
     if extra:
         raise ValueError("translation_qa: unknown field(s) %s" % ", ".join(sorted(extra)))
     src = spec.get("source_srt")
@@ -70,6 +82,14 @@ def parse_spec(spec):
                 and x.get("verdict") in ("blocker", "review", "ok") and isinstance(x.get("note"), str) for x in mr):
             raise ValueError("translation_qa.model_review must be [{seg, verdict, note}]")
         out["model_review"] = copy.deepcopy(mr)
+    tl = spec.get("target_lang", "en")
+    if not isinstance(tl, str) or not re.fullmatch(r"[a-zA-Z]{2,3}(-[a-zA-Z]{2,4})?", tl):
+        raise ValueError("translation_qa.target_lang must be a language code such as en")
+    out["target_lang"] = tl
+    ab = spec.get("auto_back_translate", True)
+    if not isinstance(ab, bool):
+        raise ValueError("translation_qa.auto_back_translate must be true or false")
+    out["auto_back_translate"] = ab
     if "title" in spec:
         out["title"] = str(spec["title"])[:120]
     return out
@@ -100,6 +120,28 @@ def _parse_text(mt, text):
         os.unlink(path)
 
 
+def _auto_back_translate(mt, spec, tr):
+    """Translate the answer back to Arabic with a provider other than the forward one.
+    Raises on any problem (the caller turns that into a failure)."""
+    fwd = spec["forward_provider"].strip().lower()
+    names = [n for n in mt.PROVIDERS if n.lower() != fwd]
+    if not names:
+        raise RuntimeError("no back-translation provider differs from the forward provider")
+    name = names[0]
+    fn = BACK_TRANSLATOR or (lambda prov, text, lang: mt.PROVIDERS[prov](text, lang, "ar"))
+    segs = []
+    for seg in tr:
+        ar = fn(name, seg["text"], spec.get("target_lang", "en"))
+        if not isinstance(ar, str) or (seg["text"].strip() and not ar.strip()):
+            raise RuntimeError("provider %s returned nothing for segment %d" % (name, seg["n"]))
+        if "MYMEMORY WARNING" in ar.upper() or "QUERY LENGTH LIMIT" in ar.upper():
+            raise RuntimeError("provider %s refused (quota or length limit) at segment %d" % (name, seg["n"]))
+        segs.append({"n": seg["n"], "ar": ar})
+        if not BACK_TRANSLATOR:
+            time.sleep(0.4)
+    return {"provider": name, "segments": segs}
+
+
 def run(spec, translated_text):
     """Run every layer. Returns {passed, detail, counts, verdict, report}. Never raises."""
     try:
@@ -113,7 +155,10 @@ def run(spec, translated_text):
         scr = _get_scripture()
         g = mt.load_glossary(os.path.join(QA_DIR, "glossary.json"))
         meta = {"forward_provider": spec["forward_provider"], "glossary_version": g["version"]}
-        bts = [spec["back_translation"]] if spec.get("back_translation") else []
+        bt = spec.get("back_translation")
+        if not bt and spec.get("auto_back_translate", True):
+            bt = _auto_back_translate(mt, spec, tr)
+        bts = [bt] if bt else []
         mr = {}
         for x in spec.get("model_review", []):
             mr.setdefault(x["seg"], []).append(x)
