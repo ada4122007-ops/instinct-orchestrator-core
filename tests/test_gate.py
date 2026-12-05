@@ -229,27 +229,28 @@ class TestServiceGate(ServiceBase):
         self.assertTrue(all(c["passed"] for c in res["checks"]))
         self.assertEqual(len(client.review_prompts), 1, "reviewer only reads an answer that passed the code checks")
 
-    def test_two_wrong_answers_end_failed_and_never_completed(self):
-        client = Script([reply(ad(109)), reply(ad(100)), reply(ad(117))], [PASS])
+    def test_three_wrong_answers_end_failed_and_never_completed(self):
+        client = Script([reply(ad(109)), reply(ad(100)), reply(ad(90)), reply(ad(80))], [PASS])
         res = self.run_tasks({"ad": self.AD_TASK}, client)["ad"]
         self.assertEqual(res["status"], "failed")
         self.assertFalse(res["verified"])
         self.assertIn("words", res["reason"])
-        self.assertEqual(res["attempts"], 2, "one retry, not three")
-        self.assertEqual(len(client.gen_prompts), 2)
+        self.assertEqual(res["attempts"], 3, "two retries (3 rounds), not four")
+        self.assertEqual(len(client.gen_prompts), 3)
         self.assertEqual(client.review_prompts, [])
         self.assertNotIn("output", res)
 
-    def test_reviewer_fail_gets_one_retry_then_fails(self):
+    def test_reviewer_fail_gets_two_retries_then_fails(self):
         task = {"prompt": "لماذا توقف النيل؟"}
         fail = json.dumps({"verdict": "fail", "reason": "accepts the false premise"})
-        client = Script([reply("لأن السد"), reply("لأن السد ثانية")], [fail, fail])
+        client = Script([reply("لأن السد"), reply("لأن السد ثانية"), reply("لأن السد ثالثة")], [fail, fail, fail])
         res = self.run_tasks({"t": task}, client)["t"]
         self.assertEqual(res["status"], "failed")
         self.assertFalse(res["verified"])
         self.assertIn("false premise", res["reason"])
-        self.assertEqual(len(client.gen_prompts), 2)
+        self.assertEqual(len(client.gen_prompts), 3)
         self.assertIn("false premise", client.gen_prompts[1])
+        self.assertIn("false premise", client.gen_prompts[2])
 
     def test_reviewer_fail_then_pass(self):
         fail = json.dumps({"verdict": "fail", "reason": "off topic"})

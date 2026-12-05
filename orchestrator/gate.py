@@ -13,8 +13,8 @@ Two independent layers, in this order:
    reply are all "not verified", which fails. There is no path from "we could not check" to
    "it passed".
 
-A failed gate gives the model one more try with the reasons as feedback (the engine retries a
-verification failure once: ``max_verification_failures`` is 2). A second failure is final: the
+A failed gate gives the model two more tries with the reasons as feedback (``max_verification_failures``
+is 3, so 3 rounds in all). A third failure is final: the
 task is recorded ``failed`` with ``verified: false``.
 
 Standard library only. The code under review is never executed.
@@ -34,9 +34,9 @@ GATE_NAME = "gate"
 # Verifiers that only look at the shape of a result. A completed task that passed nothing
 # stronger than these is not a verified task.
 WEAK_VERIFIERS = frozenset({"accept", "schema"})
-# max_verification_failures for a gated task: the first failure retries with feedback,
-# the second is terminal.
-MAX_GATE_FAILURES = 2
+# max_verification_failures for a gated task: each of the first two failures retries with feedback,
+# the third is terminal (3 rounds in all, as the owner specified).
+MAX_GATE_FAILURES = 3
 
 CHECK_FIELDS = ("word_count", "required_sections", "forbidden_phrases", "expected_answer",
                 "python_function", "must_contain", "translation_qa")

@@ -29,7 +29,7 @@ timeout, empty or unreadable reply, or an exhausted budget (`max_reviewer_calls`
 
 ## Retry
 
-A failed gate retries once, with the reasons added to the prompt. A second failure is final.
+A failed gate retries up to twice, with the reasons added to the prompt (3 rounds in all, set 2026-12-05 to match the owner's max-3-rounds rule; before that it was 2). A third failure is final. Rollback: set `MAX_GATE_FAILURES = 2` in `orchestrator/gate.py`.
 
 ## Result file
 
